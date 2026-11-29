@@ -1,0 +1,220 @@
+# Configuration for Pages CMS (https://app.pagescms.org): web forms to edit
+# seminars, visitors and members of the group. Each save is a commit to GitHub.
+
+media:
+  - name: people
+    label: People photos
+    input: assets/img/people
+    output: /assets/img/people
+    extensions: [jpg, jpeg, png, webp]
+
+settings:
+  content:
+    merge: true   # keep any key of the data files that is not described below
+
+content:
+  # ------------------------------------------------------------------ Seminars
+  - name: seminars
+    label: Seminars
+    type: file
+    path: data/seminars.yml
+    format: yaml
+    fields:
+      - name: title
+        label: Seminar series title
+        type: string
+      - name: schedule
+        label: Usual day and time
+        type: string
+        description: 'For example "Tuesdays at 17:00".'
+      - name: room
+        label: Usual room
+        type: string
+      - name: past_editions_url
+        label: Link to past editions
+        type: string
+      - name: talks
+        label: Talks
+        description: The site splits upcoming and past talks by itself, using today's date. Old talks can stay.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.date} · {fields.speaker}"
+        fields:
+          - name: date
+            type: date
+            required: true
+            options:
+              format: yyyy-MM-dd
+          - name: speaker
+            type: string
+            required: true
+            description: 'For example "Dr. Marco Damele" or "Prof. Name Surname".'
+          - name: affiliation
+            type: string
+          - name: title
+            type: string
+            required: true
+            description: 'Write "TBA" if not known yet. LaTeX between $...$ is fine.'
+          - name: abstract
+            type: text
+            description: Leave an empty line between paragraphs. LaTeX between $...$ is fine.
+          - name: note
+            type: string
+            description: Optional, shown after the speaker (e.g. a different room or time).
+
+  # ------------------------------------------------------------------ Visitors
+  - name: visitors
+    label: Visitors
+    type: file
+    path: data/visitors.yml
+    format: yaml
+    fields:
+      - name: visitors
+        label: Visitors
+        description: Shown on the home page under "Currently visiting" between the two dates, under "Expected visitors" before. After the end date a visitor disappears by itself. A stay from the 1st to the last day of a month shows only the months.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.name} ({fields.from})"
+        fields:
+          - name: name
+            type: string
+            required: true
+          - name: affiliation
+            type: string
+          - name: url
+            label: Web page
+            type: string
+          - name: from
+            label: Arrival
+            type: date
+            options:
+              format: yyyy-MM-dd
+          - name: until
+            label: Departure
+            type: date
+            options:
+              format: yyyy-MM-dd
+
+  # ------------------------------------------------------------------ People
+  - name: people
+    label: People
+    type: file
+    path: data/people.yml
+    format: yaml
+    fields:
+      - name: show_alumni
+        label: Show the "Alumni" section on the People page
+        type: boolean
+      - name: show_former
+        label: Show the "Former members" section on the People page
+        type: boolean
+
+      - name: faculty
+        label: Faculty
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.name}"
+        fields:
+          - name: name
+            type: string
+            required: true
+          - name: role
+            type: string
+            description: 'For example "Full Professor", "Associate Professor", "Researcher (RTDa)".'
+          - name: url
+            label: Web page
+            type: string
+          - name: photo
+            type: image
+            description: A square photo, at least 300×300 pixels.
+            options:
+              media: people
+          - name: zbmath
+            label: zbMATH author code
+            type: string
+            description: 'For example "montaldo.stefano": the last part of the address of the author page on zbmath.org. Several codes separated by commas. Used to download the publications.'
+
+      - name: junior
+        label: PhD students and post-docs
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.name}"
+        fields:
+          - name: name
+            type: string
+            required: true
+          - name: role
+            type: string
+            description: '"PhD student" or "Post-doc".'
+          - name: url
+            label: Web page
+            type: string
+          - name: photo
+            type: image
+            description: A square photo, at least 300×300 pixels.
+            options:
+              media: people
+          - name: zbmath
+            label: zbMATH author code
+            type: string
+            description: 'For example "contro.antonio-pio". Leave empty if zbMATH mixes the person with a homonym.'
+
+      - name: former
+        label: Former members
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.name}"
+        fields:
+          - name: name
+            type: string
+            required: true
+          - name: url
+            label: Web page
+            type: string
+          - name: zbmath
+            label: zbMATH author code
+            type: string
+            description: Keep it, so that their papers with the group stay in the publications.
+
+      - name: alumni
+        label: Alumni (former PhD students and post-docs)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.name}"
+        fields:
+          - name: name
+            type: string
+            required: true
+          - name: now
+            label: Current position
+            type: string
+          - name: url
+            label: Web page
+            type: string
+
+      - name: collaborators
+        label: Collaborators
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.name}"
+        fields:
+          - name: name
+            type: string
+            required: true
+          - name: url
+            label: Web page
+            type: string
