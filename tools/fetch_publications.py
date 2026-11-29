@@ -5,7 +5,7 @@ Needs:  internet access, and Ruby (preinstalled on macOS) to read the existing Y
 
 How it works
 - Downloads from the zbMATH Open API every document (journal article, article in a
-  collection, book) published since START_YEAR by the authors listed in AUTHORS.
+  collection, book) published since START_YEAR by the people with a "zbmath" code in data/people.yml.
 - Merges it with the current data/publications.yml: entries already there (matched by DOI
   or by title) are kept as they are, so manual corrections and "topics" survive; entries that
   zbMATH does not know (e.g. very recent papers) are kept too.
@@ -30,13 +30,22 @@ DATA = os.path.join(ROOT, "data", "publications.yml")
 START_YEAR = 2000
 END_YEAR = datetime.date.today().year  # always up to the current year
 
-# zbMATH author codes of current and former members of the group
-AUTHORS = [
-    "bande.gianluca", "cappelletti-montano.beniamino", "loi.andrea", "montaldo.stefano",
-    "mossa.roberto", "onnis.irene-ignazia", "piu.paola", "piu.m-paola", "placini.giovanni",
-    "provenzano.luigi", "ratto.andrea", "zuddas.fabio", "damele.marco", "sanna.antonio",
-    "caddeo.renzo",
-]
+PEOPLE = os.path.join(ROOT, "data", "people.yml")
+
+
+def authors():
+    """zbMATH author codes, read from the "zbmath" field of every person in data/people.yml."""
+    rb = 'require "yaml"; require "json"; puts JSON.generate(YAML.load_file(ARGV[0]))'
+    people = json.loads(subprocess.check_output(["ruby", "-e", rb, PEOPLE]))
+    codes = []
+    for group in people.values():
+        for p in group if isinstance(group, list) else []:
+            for c in str(p.get("zbmath") or "").split(","):
+                if c.strip() and c.strip() not in codes:
+                    codes.append(c.strip())
+    return codes
+
+
 KEEP_TYPES = {"j", "a", "b"}  # journal article, article in a collection, book
 
 # Only mathematics: leave out economics, bibliometrics and history/music books.
@@ -237,7 +246,7 @@ def dump(entries):
 
 def main():
     found = {}
-    for code in AUTHORS:
+    for code in authors():
         docs = fetch(code)
         kept = 0
         for d in docs:

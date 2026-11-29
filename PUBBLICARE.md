@@ -58,6 +58,21 @@ Il file `.github/workflows/update-arxiv.yml` fa girare gli script su GitHub, sen
    e sostituisci quello nella cartella `data`.
    Oppure non caricare mai questi due file dal computer: carica solo quelli che hai modificato.
 
+## Modificare seminari, visitatori e membri con Pages CMS
+Il file `.pages.yml` descrive dei moduli web per `data/seminars.yml`, `data/visitors.yml` e `data/people.yml`.
+1. Una volta sola: crea il file su github.com (**Add file → Create new file**, nome `.pages.yml`,
+   incolla il contenuto del file del computer, **Commit changes**). È nascosto nel Finder, quindi
+   non viene caricato trascinando la cartella.
+2. Vai su **app.pagescms.org**, entra con GitHub e installa l'app sull'organizzazione `dg-unica`
+   (solo sul repository del sito).
+3. Apri il repository: a sinistra compaiono **Seminars**, **Visitors** e **People**.
+   Modifichi, poi **Save**: è un commit su GitHub e il sito si aggiorna in un minuto.
+4. Le foto dei membri si caricano dal campo **photo** e finiscono in `assets/img/people`
+   (meglio quadrate, almeno 300×300 pixel).
+5. Il campo **zbMATH author code** serve allo script delle pubblicazioni: chi ce l'ha viene cercato su zbMATH.
+6. Come per gli altri aggiornamenti fatti su GitHub: prima di caricare tutto dal computer,
+   riscarica la cartella `data` (o tutto lo ZIP) da GitHub.
+
 ## Un indirizzo unica.it (facoltativo)
 Si può chiedere ai servizi informatici dell'Ateneo un sottodominio (es. `dgunica.unica.it`)
 che punti a GitHub Pages: serve un record DNS di tipo CNAME verso `dg-unica.github.io`.

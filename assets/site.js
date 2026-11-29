@@ -77,7 +77,7 @@ function topicCard(t) {
 }
 
 function personCard(p) {
-  const av = p.photo ? `<img src="${esc(p.photo)}" alt="">` : esc(initials(p.name));
+  const av = p.photo ? `<img src="${esc(String(p.photo).replace(/^\/+/, ""))}" alt="">` : esc(initials(p.name));
   const meta = p.role || p.now || "";
   const inner = `<div class="avatar">${av}</div><div><div class="name">${esc(p.name)}</div>${meta ? `<div class="meta">${esc(meta)}</div>` : ""}</div>`;
   return p.url

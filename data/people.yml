@@ -1,6 +1,8 @@
 # Members of the group.
 # Roles taken from the Open Week poster (April 2024): please update.
-# Each person: name, url (optional), role (optional), photo (optional, e.g. "assets/img/people/montaldo.jpg").
+# Each person: name, url (optional), role (optional), photo (optional, e.g. "assets/img/people/montaldo.jpg"),
+# zbmath (optional): zbMATH author code(s), comma separated, e.g. "montaldo.stefano" (from the address
+# of the author page on zbmath.org). tools/fetch_publications.py downloads the papers of every person with a code.
 # Photos taken from the Open Week 2024 poster.
 
 # Show or hide the "Alumni" and "Former members" sections on the People page (true / false)
@@ -9,42 +11,52 @@ show_former: false
 
 faculty:
   - name: "Gianluca Bande"
+    zbmath: "bande.gianluca"
     photo: "assets/img/people/bande.jpg"
     role: "Full Professor"
     url: "https://unica.it/unica/it/ateneo_s07_ss01.page?contentId=SHD30096"
   - name: "Beniamino Cappelletti Montano"
+    zbmath: "cappelletti-montano.beniamino"
     photo: "assets/img/people/cappelletti-montano.jpg"
     role: "Full Professor"
     url: "https://www.unica.it/unica/page/it/beniamino_cappellett"
   - name: "Andrea Loi"
+    zbmath: "loi.andrea"
     photo: "assets/img/people/loi.jpg"
     role: "Full Professor"
     url: "https://unica.it/unica/it/ateneo_s07_ss01.page?contentId=SHD30468"
   - name: "Stefano Montaldo"
+    zbmath: "montaldo.stefano"
     photo: "assets/img/people/montaldo.jpg"
     role: "Full Professor"
     url: "https://www.unica.it/unica/page/it/stefano_montaldo"
   - name: "Roberto Mossa"
+    zbmath: "mossa.roberto"
     photo: "assets/img/people/mossa.jpg"
     role: "Associate Professor"
     url: "https://www.unica.it/unica/page/it/roberto_mossa"
   - name: "Irene Onnis"
+    zbmath: "onnis.irene-ignazia"
     photo: "assets/img/people/onnis.jpg"
     role: "Associate Professor"
     url: "https://www.unica.it/unica/page/it/irenei_onnis"
   - name: "Giovanni Placini"
+    zbmath: "placini.giovanni"
     photo: "assets/img/people/placini.jpg"
     role: "Researcher (RTDa)"
     url: "https://web.unica.it/unica/page/it/giovanni_placini"
   - name: "Luigi Provenzano"
+    zbmath: "provenzano.luigi"
     role: "Associate Professor"
     photo: "assets/img/people/provenzano.jpg"
     url: "https://sites.google.com/view/luigiprovenzano/home"
   - name: "Andrea Ratto"
+    zbmath: "ratto.andrea"
     photo: "assets/img/people/ratto.jpg"
     role: "Full Professor"
     url: "https://www.unica.it/unica/page/it/andrea_ratto"
   - name: "Fabio Zuddas"
+    zbmath: "zuddas.fabio"
     photo: "assets/img/people/zuddas.jpg"
     role: "Associate Professor"
     url: "https://www.unica.it/unica/page/it/fabio_zuddas"
@@ -55,27 +67,33 @@ junior:
     photo: "assets/img/people/casula.jpg"
     role: "PhD student"
   - name: "Antonio Contrò"
+    zbmath: "contro.antonio-pio"
     photo: "assets/img/people/contro.jpg"
     role: "PhD student"
   - name: "Marco Damele"
+    zbmath: "damele.marco"
     role: "PhD student"
     photo: "assets/img/people/damele.jpg"
   - name: "Micaela Mura"
     photo: "assets/img/people/mura.jpg"
     role: "PhD student"
   - name: "Matteo Palmieri"
+    # no zbmath code: on zbMATH "palmieri.matteo" also contains the papers of a homonym
     photo: "assets/img/people/palmieri.jpg"
     role: "PhD student"
   - name: "Vittoria Piriottu"
     photo: "assets/img/people/piriottu.jpg"
     role: "PhD student"
   - name: "Antonio Sanna"
+    zbmath: "sanna.antonio"
     photo: "assets/img/people/sanna.jpg"
     role: "PhD student"
 
 former:
   - name: "Renzo Caddeo"
+    zbmath: "caddeo.renzo"
   - name: "Paola Piu"
+    zbmath: "piu.paola, piu.m-paola"
     url: "https://www.unica.it/unica/page/it/mariap_piu"
 
 alumni:

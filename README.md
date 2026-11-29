@@ -57,6 +57,13 @@ General → Workflow permissions → Read and write permissions**. After an auto
 those two files again (e.g. from raw.githubusercontent.com) before uploading local copies, so the
 older local versions do not overwrite the update.
 
+## Editing with Pages CMS
+`.pages.yml` configures [Pages CMS](https://pagescms.org): web forms for `data/seminars.yml`,
+`data/visitors.yml` and `data/people.yml` (photos go to `assets/img/people`). Saving rewrites the
+YAML file, so comments in these three files may disappear: the explanations are in the form fields.
+The `zbmath` field of each person (zbMATH author codes, comma separated) is what
+`tools/fetch_publications.py` uses to download the publications.
+
 ## Regenerating the research figures
 ```bash
 python3 tools/make_figures.py
