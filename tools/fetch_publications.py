@@ -120,7 +120,9 @@ def guess_topics(text, msc):
     topics = []
     if (has("harmonic map", "biharmonic", "polyharmonic", "triharmonic", "biconservative", "bienergy",
             "harmonic morphism", "r-harmonic", "energy functional", "tension field", "biharmonic function")
-            or m("58E20", "53C43")) and not has("harmonic form"):
+            or m("58E20", "53C43")) and not has("harmonic form") \
+            and not (has("biharmonic operator", "polyharmonic operator", "steklov", "eigenvalue", "plate")
+                     and not has("map", "submanifold", "immersion", "hypersurface", "curve")):
         topics.append("harmonic-maps")
     if has("contact", "symplectic pair", "foliation", "reeb", "recursion operator", "harmonic form",
            "symplectic") and not has("sasak"):
@@ -128,8 +130,8 @@ def guess_topics(text, msc):
     if has("kähler", "kaehler", "kahler", "fubini", "bergman", "hartogs", "quantiz", "berezin", "szeg",
            "hermitian symmetric", "projective space", "flag manifold", "symmetric domain", "balanced metric"):
         topics.append("kahler-geometry")
-    if has("cohomolog", "formal", "massey", "lefschetz", "dolbeault", "almost complex", "bott-chern",
-           "aeppli", "hodge", "betti"):
+    if (has("cohomolog", "massey", "lefschetz", "dolbeault", "almost complex", "bott-chern",
+           "aeppli", "hodge", "betti") or re.search(r"\bformal", t)):  # "formal" but not "conformal"
         topics.append("complex-cohomology")
     if has("holomorphic isometr", "kähler immersion", "kaehler immersion", "diastasis", "projectively induced",
            "relatives", "complex space form", "isometric immersion", "holomorphic immersion", "induced by"):
