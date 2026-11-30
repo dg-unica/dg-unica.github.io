@@ -510,7 +510,7 @@
     Invariant, minimal, constant mean curvature, helix and constant-angle surfaces
     in homogeneous three-dimensional spaces; loxodromes, Ricci surfaces and the
     Weierstrass representation.
-  people: ["Stefano Montaldo", "Irene Onnis"]
+  people: ["Stefano Montaldo", "Irene Onnis", "Luigi Provenzano"]
   figures:
     - src: "assets/img/research/loxodrome.svg"
       caption: 'A loxodrome on the sphere meets every meridian at the same angle.'
@@ -593,6 +593,15 @@
       satisfying these conditions, called Ricci surfaces and spherical Ricci surfaces, form a
       rich class. For instance, we have classified the spherical Ricci tori with rotational
       symmetry.
+
+    - "## Spectral optimisation and minimal surfaces"
+    - >-
+      Metrics that are critical for the first Laplace eigenvalue of a closed surface, normalised
+      by the area, are induced by minimal immersions into round spheres by first eigenfunctions.
+      Analogously, metrics that are critical for the first Steklov eigenvalue, normalised by the
+      length of the boundary, come from free boundary minimal surfaces in Euclidean balls, as
+      shown by A. Fraser and R. Schoen. Spectral optimisation thus becomes a tool to construct
+      new minimal surfaces, and minimal surfaces give sharp bounds for eigenvalues.
 
     - "## Current directions"
     - - "Bour-type theorems and isometric deformations of invariant surfaces."

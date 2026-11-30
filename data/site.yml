@@ -21,23 +21,24 @@ map_url: "https://www.openstreetmap.org/search?query=Via%20Ospedale%2072%20Cagli
 # Group email: TODO, add one if you have it
 email: ""
 
-# Opportunities for students (from the Open Week 2024 poster, translated)
-opportunities:
-  master:
-    - "Polyharmonic curves and surfaces in Riemannian manifolds"
-    - "Stability and minimality properties of polyharmonic maps"
-    - "Invariant surfaces and loxodromes"
-    - "Bonnet surfaces and isothermic surfaces"
-    - "Ricci surfaces"
-    - "Minimal surfaces in Euclidean space and maximal surfaces in Lorentz–Minkowski space"
-    - "Relations in the cohomology of Kähler manifolds"
-    - "Characteristic classes"
-    - "The Hirzebruch–Riemann–Roch theorem"
-    - "Gromov's non-squeezing theorem"
-    - "Cohomology theories of almost complex manifolds"
-    - "The Boothby–Wang theorem"
-  phd:
-    - "Higher operations in the cohomology of Kähler manifolds"
-    - "Rigidity properties in Kähler geometry"
-    - "Rigidity problems for polyharmonic immersions"
-    - "Polyharmonic hypersurfaces in pseudo-Riemannian manifolds"
+# Opportunities for students: hidden from the Research page.
+# To show the section again, remove the "# " at the start of the lines below.
+# opportunities:
+#   master:
+#     - "Polyharmonic curves and surfaces in Riemannian manifolds"
+#     - "Stability and minimality properties of polyharmonic maps"
+#     - "Invariant surfaces and loxodromes"
+#     - "Bonnet surfaces and isothermic surfaces"
+#     - "Ricci surfaces"
+#     - "Minimal surfaces in Euclidean space and maximal surfaces in Lorentz–Minkowski space"
+#     - "Relations in the cohomology of Kähler manifolds"
+#     - "Characteristic classes"
+#     - "The Hirzebruch–Riemann–Roch theorem"
+#     - "Gromov's non-squeezing theorem"
+#     - "Cohomology theories of almost complex manifolds"
+#     - "The Boothby–Wang theorem"
+#   phd:
+#     - "Higher operations in the cohomology of Kähler manifolds"
+#     - "Rigidity properties in Kähler geometry"
+#     - "Rigidity problems for polyharmonic immersions"
+#     - "Polyharmonic hypersurfaces in pseudo-Riemannian manifolds"
