@@ -7,7 +7,7 @@ Everything is in the `data/` folder. You do not need to touch the HTML or JS fil
 
 | File | Content |
 |---|---|
-| `data/site.yml` | Name, introduction, address, opportunities for students |
+| `data/site.yml` | Name, introduction, address, (opportunities for students: commented out, hidden) |
 | `data/people.yml` | Faculty, PhD/post-docs, alumni, collaborators |
 | `data/research.yml` | Research topics |
 | `data/seminars.yml` | Seminars (upcoming/past are computed automatically from the date) |
