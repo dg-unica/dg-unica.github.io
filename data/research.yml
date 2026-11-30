@@ -713,89 +713,106 @@
   title: "Spectral Geometry"
   icon: "λ"
   text: >
-    Eigenvalues and eigenfunctions of the Laplacian, Steklov and magnetic operators:
-    sharp bounds, isoperimetric problems, nodal sets and the influence of curvature.
+    Spectrum of the Laplacian and of the Steklov operator on Riemannian manifolds:
+    eigenvalue bounds, isoperimetric inequalities, nodal sets and the influence of geometry.
   people: ["Luigi Provenzano"]
   figures:
-    - src: "assets/img/research/nodal-square.svg"
-      caption: 'Level lines of a Dirichlet eigenfunction of the square. The nodal line, in red, splits it into two nodal domains.'
-    - src: "assets/img/research/nodal-disc.svg"
-      caption: 'A vibrating drum: an eigenfunction of the disc, with its nodal set in red.'
+    - src: "assets/img/research/chladni.png"
+      caption: 'Chladni figures: level lines of Neumann eigenfunctions of a round and of a square plate. The nodal lines, in red, are where the sand gathers.'
+    - src: "assets/img/research/steklov-hedgehog.webp"
+      caption: "A surface separating the interior of the ball in two connected components but meeting the boundary sphere in many circles (in red). For a suitable metric, a first Steklov eigenfunction has a nodal component of this shape, so its restriction to the boundary has many nodal components: Courant's Theorem does not hold on the boundary."
   body:
     - >-
-      Can one hear the shape of a drum? This famous question, asked by M. Kac in 1966, summarises
-      the spirit of spectral geometry. The field studies how the geometry of a domain or of a
-      Riemannian manifold is reflected in the spectrum of natural differential operators. The
-      spectrum is the set of frequencies at which the drum can vibrate. Conversely, the field asks
-      what the eigenvalues and eigenfunctions tell us about the shape of the space.
+      "Can one hear the shape of a drum?" This famous question, asked by M. Kac in 1966,
+      summarises the spirit of Spectral Geometry. The field studies how the geometry of a domain
+      or of a Riemannian manifold is reflected in the spectrum of differential operators arising
+      from Physics. One of the simplest interpretations of the spectrum of the Dirichlet
+      Laplacian on a planar domain is the set of natural frequencies at which a drum with that
+      shape can vibrate. Conversely, the question "can one hear the shape of a drum?" asks whether
+      the knowledge of the eigenvalues determines the geometry of the domain that produced them.
 
     - "## Eigenvalues of the Laplacian"
     - >-
       The basic model is the eigenvalue problem for the Laplacian on a bounded domain
-      $\Omega\subset\mathbb{R}^n$, or on a compact Riemannian manifold, with suitable boundary
-      conditions. For example, with Dirichlet conditions:
+      $\Omega\subset\mathbb{R}^n$, or on a compact Riemannian manifold, with suitable conditions on
+      its boundary $\partial\Omega$. For example, with Dirichlet conditions:
     - >-
       $$-\Delta u=\lambda u\ \ \text{in }\Omega,\qquad u=0\ \ \text{on }\partial\Omega .$$
     - >-
-      The eigenvalues form a sequence $0<\lambda_1<\lambda_2\le\lambda_3\le\dots\to\infty$. Weyl's
-      law says that their asymptotic distribution only depends on the volume of $\Omega$. Finer
-      information is encoded in individual eigenvalues. The Faber–Krahn inequality states that
-      among all domains of given volume the ball has the smallest first eigenvalue, the
-      mathematical reason why drums are round. Typical questions are sharp bounds for eigenvalues
-      in terms of geometric quantities, the identification of optimal shapes, and the dependence
-      of the spectrum on the metric and on the domain.
+      The eigenvalues have finite multiplicity and form a sequence
+      $0<\lambda_1<\lambda_2\le\lambda_3\le\dots\to\infty$. Weyl's law says that their
+      asymptotic distribution, at first order, only depends on the volume of $\Omega$. Finer
+      information is encoded in related functions (Riesz means, the trace of the heat kernel,
+      etc.). The Faber–Krahn inequality states that among all domains of given volume the ball
+      has the smallest first eigenvalue: the mathematical reason why drums are round. Typical
+      questions are sharp bounds for eigenvalues in terms of geometric quantities, the
+      identification of optimal shapes, and the dependence of the spectrum on the metric of the
+      ambient space and on the geometry of the domain.
 
     - "## Nodal domains and critical points"
     - >-
       The zero set of an eigenfunction, its nodal set, divides the domain into nodal domains.
       These are the patterns that E. Chladni made visible by scattering sand on vibrating plates.
       Courant's theorem states that the $k$-th Dirichlet eigenfunction has at most $k$ nodal
-      domains. We study nodal sets and critical points of eigenfunctions and of solutions of
-      elliptic equations, including:
-    - - "the non-existence of Courant-type bounds for eigenfunctions of the Dirichlet-to-Neumann operator;"
-      - "the critical points of Steklov eigenfunctions;"
-      - "critical points of semi-stable solutions on convex domains of Riemannian surfaces, and the role of the curvature of the surface in the shape of the solutions."
+      domains. We study nodal sets of eigenfunctions and of solutions of elliptic equations and,
+      closely related to this, critical points of solutions of elliptic equations on Riemannian
+      manifolds.
 
     - "## The Steklov problem"
     - >-
-      In the Steklov problem the spectral parameter appears in the boundary condition:
+      In the Steklov problem the spectral parameter $\sigma$ appears in the boundary condition:
     - >-
       $$\Delta u=0\ \ \text{in }\Omega,\qquad \frac{\partial u}{\partial\nu}=\sigma\,u\ \ \text{on }\partial\Omega .$$
     - >-
-      The Steklov eigenvalues are the eigenvalues of the Dirichlet-to-Neumann operator, which maps
+      The Steklov eigenvalues $0=\sigma_1<\sigma_2\le\sigma_3\le\dots\to\infty$ are the
+      eigenvalues of the Dirichlet-to-Neumann operator, which maps
       the boundary values of a harmonic function to its normal derivative. The problem models,
       for instance, sloshing liquids and is related to inverse problems such as electrical
-      impedance tomography. Our work includes bounds for the first Steklov eigenvalue of planar
-      domains, regularity of Steklov and Robin eigenfunctions on convex domains, and the magnetic
-      Steklov problem on Riemannian annuli.
+      impedance tomography.
+    - >-
+      Many aspects of Steklov eigenvalues remain mysterious, as the problem mixes features of the
+      Laplacian in the interior and of the Laplacian on the boundary. Our work includes Weyl-type
+      bounds for Steklov eigenvalues, and nodal lines and critical points of eigenfunctions and of
+      their boundary traces.
 
     - "## Magnetic Laplacians"
     - >-
-      In the presence of a magnetic field, described by a potential $1$-form $A$, the Laplacian
-      is replaced by the magnetic Laplacian $\Delta_A=(d-iA)^*(d-iA)$. Its spectrum depends on the
-      interplay between the magnetic field and the geometry and topology of the domain. We have
-      proved geometric bounds for magnetic Neumann eigenvalues in the plane, a reverse
-      Faber–Krahn inequality for the magnetic Laplacian, in which the disc becomes a maximiser,
-      and studied the relation between magnetic ground states and the conformal class of a surface.
+      In the presence of a magnetic field, described by the exterior derivative of a potential
+      $1$-form $A$, the Laplacian is replaced by the magnetic Laplacian
+      $\Delta_A=(d-iA)^*(d-iA)$. This is a fundamental operator in Physics: depending on $A$, it
+      is related to the Aharonov–Bohm effect or to superconductivity. Its spectrum depends on the
+      interplay between the magnetic potential and the geometry and topology of the domain. We are
+      interested in geometric bounds and shape optimisation for magnetic eigenvalues. When the
+      $1$-form is closed, that is, when it represents a cohomology class, and the manifold is a
+      closed surface, we investigate the close relation between the magnetic spectrum and the
+      conformal class of the surface.
 
-    - "## Homogeneous spaces, spheres and thin domains"
+    - "## Laplacian on differential forms"
     - >-
-      On compact homogeneous Riemannian manifolds, symmetry makes it possible to obtain sum rules
-      and sharp eigenvalue bounds. On spheres one can prove semiclassical estimates for
-      eigenvalue means. Other topics include eigenvalues of sub-elliptic operators such as the
-      Grushin operator, and the asymptotic behaviour of eigenvalues of the biharmonic operator and
-      of Maxwell's equations on thin domains.
+      More generally, we consider elliptic operators acting on sections of the exterior powers of
+      the cotangent bundle, that is, on differential $p$-forms. The prototype is the Hodge
+      Laplacian $d\delta+\delta d$, where $d$ is the exterior derivative and $\delta$ its
+      $L^2$-adjoint. If the manifold has a boundary, we consider relative or absolute boundary
+      conditions. When the manifold is a compact domain of $\mathbb{R}^3$, and we choose relative
+      conditions and restrict to co-closed forms, we recover a well-known problem of Physics: the
+      time-harmonic Maxwell equations. The spectrum of the Hodge Laplacian on forms encodes
+      geometric properties that are not seen by the spectrum of the Laplacian on functions, such as the topology
+      through the Betti numbers. This is almost a brand new field to explore, in particular concerning
+      spectral optimisation and critical metrics.
 
     - "## Current directions"
-    - - "Isoperimetric inequalities for the first positive Neumann eigenvalue on the sphere."
+    - - "Shape optimisation for magnetic Laplacians."
+      - "Shape optimisation and eigenvalue bounds for the Hodge Laplacian on differential forms."
       - "Magnetic ground states and the conformal geometry of surfaces."
-      - "Nodal sets and critical points of Steklov eigenfunctions."
-      - "Spectral problems on thin sets and singular limits."
+      - "Eigenvalues in Kähler and symplectic geometry."
   reading:
-    - text: "A. Henrot, Extremum Problems for Eigenvalues of Elliptic Operators, Birkhäuser (2006)"
-    - text: "A. Girouard, I. Polterovich, Spectral geometry of the Steklov problem, J. Spectral Theory 7 (2017)"
-    - text: "B. Colbois, C. Léna, L. Provenzano, A. Savo, A reverse Faber-Krahn inequality for the magnetic Laplacian, J. Math. Pures Appl. 192 (2024)"
-      url: "https://doi.org/10.1016/j.matpur.2024.103632"
+    - text: "A. Girouard, I. Polterovich, Spectral geometry of the Steklov problem, J. Spectral Theory 7 (2017), 321–359"
+      url: "https://doi.org/10.4171/JST/164"
+    - text: "I. Chavel, Eigenvalues in Riemannian Geometry, Pure and Applied Mathematics 115, Academic Press (1984)"
+    - text: "B. Colbois, A. Girouard, C. Gordon, D. Sher, Some recent developments on the Steklov eigenvalue problem, Rev. Mat. Complut. 37 (2024), 1–161"
+      url: "https://arxiv.org/abs/2212.12528"
+    - text: "M. Levitin, D. Mangoubi, I. Polterovich, Topics in Spectral Geometry, Graduate Studies in Mathematics 237, AMS (2023)"
+      url: "https://doi.org/10.1090/gsm/237"
 
 - slug: skew-braces
   title: "Skew Braces and Topological Algebra"

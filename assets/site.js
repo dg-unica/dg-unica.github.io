@@ -419,3 +419,146 @@ function drawSurface(canvas) {
     console.error(err);
   }
 })();
+
+/* ---------- Spectral Geometry: animated Chladni figures ---------- */
+// Optional. Replaces the image assets/img/research/chladni.png with its animated version and adds a
+// link to a video at the end of its caption. Without this block the page shows the static image.
+(() => {
+  // Neumann eigenfunctions of the Laplacian. Square [0,1]^2: cos(nπx)cos(mπy)cosα + cos(mπx)cos(nπy)sinα;
+  // disc: J_n(j'_{n,k} r) cos(nθ).
+  function drawChladni(canvas) {
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const NAVY = "#2a3a64", RED = "#8e2f33", GREY = "#8a93a8";
+    const G = 96; // grid points per side
+    const HOLD = 2.4, MOVE = 2.0; // seconds
+
+    // Bessel J_n by its integral representation (trapezoidal rule, exponentially accurate)
+    const J = (n, x) => {
+      let s = 0;
+      const M = 64;
+      for (let i = 0; i <= M; i++) {
+        const t = (Math.PI * i) / M, w = i === 0 || i === M ? 0.5 : 1;
+        s += w * Math.cos(n * t - x * Math.sin(t));
+      }
+      return s / M;
+    };
+    const normalize = (a) => {
+      let m = 0;
+      for (const v of a) m = Math.max(m, Math.abs(v));
+      for (let i = 0; i < a.length; i++) a[i] /= m;
+      return a;
+    };
+
+    const square = [[1, 2, 1], [1, 2, -1], [1, 3, 1], [1, 3, -1], [2, 3, 1], [2, 3, 0], [2, 3, -1],
+      [1, 4, -1], [3, 4, 1], [3, 4, -1], [2, 5, 1], [1, 5, -1]].map(([n, m, s]) => {
+      const al = (s * Math.PI) / 4, ca = Math.cos(al), sa = Math.sin(al), a = new Float32Array(G * G);
+      for (let i = 0; i < G; i++) for (let j = 0; j < G; j++) {
+        const x = i / (G - 1), y = j / (G - 1);
+        a[i * G + j] = Math.cos(n * Math.PI * x) * Math.cos(m * Math.PI * y) * ca +
+          Math.cos(m * Math.PI * x) * Math.cos(n * Math.PI * y) * sa;
+      }
+      return normalize(a);
+    });
+
+    // [n, j'_{n,k}] : zeros of J_n' (Neumann condition on the unit circle)
+    const discModes = [[2, 3.0542], [0, 3.8317], [3, 4.2012], [1, 5.3314], [4, 5.3176], [2, 6.7061],
+      [0, 7.0156], [5, 6.4156], [3, 8.0152], [1, 8.5363], [6, 7.5013], [4, 9.2824]];
+    const disc = discModes.map(([n, z]) => {
+      const R = 240, rad = new Float32Array(R + 2);
+      for (let i = 0; i <= R + 1; i++) rad[i] = J(n, (z * 1.05 * i) / R);
+      const ang = 0.37 * n, a = new Float32Array(G * G);
+      for (let i = 0; i < G; i++) for (let j = 0; j < G; j++) {
+        const x = (2 * i) / (G - 1) - 1, y = (2 * j) / (G - 1) - 1, r = Math.hypot(x, y);
+        const q = Math.min(R, (r / 1.05) * R), k = Math.floor(q), f = q - k;
+        a[i * G + j] = (rad[k] * (1 - f) + rad[k + 1] * f) * Math.cos(n * Math.atan2(y, x) + ang);
+      }
+      return normalize(a);
+    });
+
+    const LEVELS = [-0.75, -0.5, -0.25, 0.25, 0.5, 0.75];
+    const buf = new Float32Array(G * G);
+
+    // marching squares on buf, drawn in the box (x0, y0, size)
+    function contour(L, x0, y0, size) {
+      const h = size / (G - 1);
+      ctx.beginPath();
+      for (let i = 0; i < G - 1; i++) for (let j = 0; j < G - 1; j++) {
+        const v = [buf[i * G + j], buf[(i + 1) * G + j], buf[(i + 1) * G + j + 1], buf[i * G + j + 1]];
+        const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]];
+        let pts = [];
+        for (let k = 0; k < 4; k++) {
+          const a = v[k] - L, b = v[(k + 1) % 4] - L;
+          if ((a < 0) !== (b < 0)) {
+            const t = a / (a - b), p = c[k], q = c[(k + 1) % 4];
+            pts.push([x0 + (p[0] + t * (q[0] - p[0])) * h, y0 + size - (p[1] + t * (q[1] - p[1])) * h]);
+          }
+        }
+        for (let k = 0; k + 1 < pts.length; k += 2) { ctx.moveTo(pts[k][0], pts[k][1]); ctx.lineTo(pts[k + 1][0], pts[k + 1][1]); }
+      }
+      ctx.stroke();
+    }
+
+    function plate(states, t, x0, y0, size, round) {
+      const per = HOLD + MOVE, n = states.length, k = Math.floor(t / per) % n;
+      const u = (t % per) - HOLD, s = u <= 0 ? 0 : (1 - Math.cos((Math.PI * u) / MOVE)) / 2;
+      const A = states[k], B = states[(k + 1) % n];
+      let m = 0;
+      for (let i = 0; i < buf.length; i++) { buf[i] = (1 - s) * A[i] + s * B[i]; m = Math.max(m, Math.abs(buf[i])); }
+      for (let i = 0; i < buf.length; i++) buf[i] /= m;
+
+      ctx.save();
+      ctx.beginPath();
+      if (round) ctx.arc(x0 + size / 2, y0 + size / 2, size / 2, 0, 2 * Math.PI); else ctx.rect(x0, y0, size, size);
+      ctx.clip();
+      ctx.lineWidth = 1; ctx.globalAlpha = 0.8;
+      for (const L of LEVELS) {
+        ctx.strokeStyle = L > 0 ? NAVY : GREY;
+        ctx.setLineDash(L > 0 ? [] : [3, 3]);
+        contour(L, x0, y0, size);
+      }
+      ctx.setLineDash([]); ctx.globalAlpha = 1;
+      ctx.strokeStyle = RED; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+      contour(0, x0, y0, size);
+      ctx.restore();
+      ctx.strokeStyle = NAVY; ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      if (round) ctx.arc(x0 + size / 2, y0 + size / 2, size / 2, 0, 2 * Math.PI); else ctx.rect(x0, y0, size, size);
+      ctx.stroke();
+    }
+
+    let visible = true;
+    if ("IntersectionObserver" in window)
+      new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(canvas);
+    const t0 = performance.now();
+    function frame(now) {
+      if (visible || reduce) {
+        const dpr = devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
+        if (canvas.width !== Math.round(w * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        const pad = 6, size = Math.min(h - 2 * pad, (w - 3 * pad) / 2 - 4);
+        const gap = (w - 2 * size) / 3;
+        const t = reduce ? 0 : Math.max(0, (now - t0) / 1000);
+        plate(disc, t, gap, (h - size) / 2, size, true);
+        plate(square, t + (HOLD + MOVE) / 2, 2 * gap + size, (h - size) / 2, size, false);
+      }
+      if (!reduce) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  const VIDEO = "https://www.youtube.com/watch?v=wvJAgrUBF4w";
+  const swap = () => document.querySelectorAll('img[src$="chladni.png"]').forEach((img) => {
+    const c = document.createElement("canvas");
+    c.style.cssText = "width:100%;aspect-ratio:2/1;display:block";
+    c.setAttribute("aria-label", img.alt);
+    const cap = img.parentElement.querySelector("figcaption");
+    img.replaceWith(c);
+    drawChladni(c);
+    if (cap) cap.insertAdjacentHTML("beforeend",
+      ` <a href="${VIDEO}" target="_blank" rel="noopener" style="color:#2a3a64">Watch a real Chladni plate</a>.`);
+  });
+  new MutationObserver(swap).observe(document.documentElement, { childList: true, subtree: true });
+})();

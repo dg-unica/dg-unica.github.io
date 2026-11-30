@@ -516,7 +516,7 @@
   year: 2022
   url: "https://doi.org/10.1007/s12220-022-00955-7"
   arxiv: "https://arxiv.org/abs/1907.02252"
-  topics: [harmonic-maps, spectral-geometry]
+  topics: [spectral-geometry]
 - authors: "P. D. Lamberti, L. Provenzano"
   title: "On the explicit representation of the trace space $H^{\\frac{3}{2}}$ and of the solutions to biharmonic Dirichlet problems on Lipschitz domains via multi-parameter Steklov problems"
   journal: "Rev. Mat. Complut."
@@ -524,7 +524,7 @@
   year: 2022
   url: "https://doi.org/10.1007/s13163-021-00385-z"
   arxiv: "https://arxiv.org/abs/1905.00712"
-  topics: [harmonic-maps, spectral-geometry]
+  topics: [spectral-geometry]
 - authors: "D. Buoso, L. Provenzano, J. Stubbe"
   title: "Semiclassical bounds for spectra of biharmonic operators"
   journal: "Rend. Mat. Appl., VII. Ser."
@@ -532,7 +532,7 @@
   year: 2022
   url: "https://zbmath.org/?q=an:1495.35134"
   arxiv: "https://arxiv.org/abs/1904.11877"
-  topics: [harmonic-maps, spectral-geometry]
+  topics: [spectral-geometry]
 - authors: "L. Provenzano"
   title: "Upper bounds for the Steklov eigenvalues of the $p$-Laplacian"
   journal: "Mathematika"
@@ -548,7 +548,7 @@
   year: 2022
   url: "https://doi.org/10.1007/s00229-021-01297-4"
   arxiv: "https://arxiv.org/abs/1811.04367"
-  topics: [contact-geometry, spectral-geometry]
+  topics: [contact-geometry]
 - authors: "A. Fardoun, S. Montaldo, A. Ratto"
   title: "On the stability of the equator map for higher order energy functionals"
   journal: "Int. Math. Res. Not. IMRN"
@@ -644,7 +644,7 @@
   year: 2021
   url: "https://doi.org/10.1093/imrn/rnz085"
   arxiv: "https://arxiv.org/abs/1806.10366"
-  topics: [kahler-geometry, spectral-geometry]
+  topics: [spectral-geometry]
 - authors: "B. Colbois, L. Provenzano"
   title: "Conformal upper bounds for the eigenvalues of the $p$-Laplacian"
   journal: "J. Lond. Math. Soc., II. Ser."
@@ -652,7 +652,7 @@
   year: 2021
   url: "https://doi.org/10.1112/jlms.12493"
   arxiv: "https://arxiv.org/abs/2010.06172"
-  topics: [complex-cohomology, spectral-geometry]
+  topics: [spectral-geometry]
 - authors: "D. Buoso, P. Luzzini, L. Provenzano, J. Stubbe"
   title: "On the spectral asymptotics for the buckling problem"
   journal: "J. Math. Phys."
@@ -843,7 +843,7 @@
   year: 2019
   url: "https://doi.org/10.1090/proc/14615"
   arxiv: "https://arxiv.org/abs/1910.06622"
-  topics: [harmonic-maps, spectral-geometry]
+  topics: [spectral-geometry]
 - authors: "R. Musina, F. Zuddas"
   title: "Embedded loops in the hyperbolic plane with prescribed, almost constant curvature"
   journal: "Ann. Global Anal. Geom."
@@ -947,7 +947,7 @@
   year: 2018
   url: "https://doi.org/10.1002/mma.4063"
   arxiv: "https://arxiv.org/abs/1606.02058"
-  topics: [harmonic-maps, spectral-geometry]
+  topics: [spectral-geometry]
 - authors: "D. Buoso, L. M. Chasman, L. Provenzano"
   title: "On the stability of some isoperimetric inequalities for the fundamental tones of free plates"
   journal: "J. Spectr. Theory"
@@ -955,7 +955,7 @@
   year: 2018
   url: "https://doi.org/10.4171/JST/214"
   arxiv: "https://arxiv.org/abs/1607.04163"
-  topics: [harmonic-maps, spectral-geometry]
+  topics: [spectral-geometry]
 - authors: "M. Dalla Riva, L. Provenzano"
   title: "On vibrating thin membranes with mass concentrated near the boundary: an asymptotic analysis"
   journal: "SIAM J. Math. Anal."
@@ -1218,7 +1218,7 @@
   year: 2015
   url: "https://doi.org/10.1007/s10455-015-9456-2"
   arxiv: "https://arxiv.org/abs/1501.06602"
-  topics: [contact-geometry, complex-cohomology, sasakian-vaisman]
+  topics: [contact-geometry, sasakian-vaisman]
 - authors: "G. Bande, A. Hadjar"
   title: "Minimality of invariant submanifolds in metric contact pair geometry"
   journal: "Ann. Mat. Pura Appl. (4)"
@@ -1297,7 +1297,7 @@
   year: 2015
   url: "https://doi.org/10.1007/s00605-014-0684-5"
   arxiv: "https://arxiv.org/abs/1309.1601"
-  topics: [harmonic-maps, holomorphic-isometries, spectral-geometry]
+  topics: [harmonic-maps]
 - authors: "R. Mossa, G. Placini"
   title: "Minimal symplectic atlases of Hermitian symmetric spaces"
   journal: "Abh. Math. Semin. Univ. Hamb."
@@ -1328,7 +1328,7 @@
   year: 2015
   url: "https://doi.org/10.1016/j.jde.2015.03.013"
   arxiv: "https://arxiv.org/abs/1503.05828"
-  topics: [harmonic-maps, spectral-geometry]
+  topics: [spectral-geometry]
 - authors: "P. D. Lamberti, L. Provenzano"
   title: "Viewing the Steklov eigenvalues of the Laplace operator as critical Neumann eigenvalues"
   journal: ""
@@ -1344,7 +1344,7 @@
   year: 2015
   url: "https://doi.org/10.1007/978-3-319-16727-5_7"
   arxiv: "https://arxiv.org/abs/1411.3250"
-  topics: [harmonic-maps, spectral-geometry]
+  topics: [spectral-geometry]
 - authors: "Y.-J. Chiang, A. Ratto"
   title: "Paying tribute to James Eells and Joseph H. Sampson: in commemoration of the fiftieth anniversary of their pioneering work on harmonic maps"
   journal: "Notices Am. Math. Soc."
@@ -1620,7 +1620,7 @@
   year: 2011
   url: "https://zbmath.org/?q=an:1222.53082"
   arxiv: "https://arxiv.org/abs/1006.0315"
-  topics: [contact-geometry, complex-cohomology, sasakian-vaisman]
+  topics: [contact-geometry, sasakian-vaisman]
 - authors: "G. Bande, A. Hadjar"
   title: "On the characteristic foliations of metric contact pairs"
   journal: ""
@@ -1861,7 +1861,7 @@
   year: 2009
   url: "https://doi.org/10.1090/S0002-9939-09-09821-9"
   arxiv: "https://arxiv.org/abs/0811.0621"
-  topics: [contact-geometry, complex-cohomology]
+  topics: [contact-geometry]
 - authors: "G. Bande, A. Hadjar"
   title: "Contact pair structures and associated metrics"
   journal: ""
