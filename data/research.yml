@@ -39,6 +39,8 @@
       caption: 'In $\mathbb{S}^2$ the parallel of radius $1/\sqrt{r}$ is a proper $r$-harmonic curve. For $r=1$ it is the equator, a geodesic and hence harmonic; for $r=2$ it is the biharmonic parallel $\mathbb{S}^1(1/\sqrt2)$. As $r$ grows the parallel climbs towards the north pole.'
     - src: "assets/img/research/biharmonic-parallel.svg"
       caption: 'The surface of revolution $N^2\subset\mathbb{R}^3$ with profile curve $(\alpha,0,\tan(\alpha-\pi/2))$, $0<\alpha<\pi$. The map $\varphi_\alpha:\mathbb{S}^1\to N^2$ onto the parallel of radius $\alpha$ is never harmonic, but it is biharmonic when $\sin^4\alpha+2\alpha\cot\alpha+1=0$, that is for $\alpha=\alpha_0\approx1.98$ (in red). Thus every $\varphi_\alpha$ is homotopic to the proper biharmonic map $\varphi_{\alpha_0}$.'
+    - src: "assets/img/research/closed-biconservative.svg"
+      caption: 'Profile curves in $\mathbb{S}^2$ of closed non-CMC biconservative surfaces in $\mathbb{S}^3$ (S. Montaldo, A. Pámpano, Comm. Anal. Geom. 2023), seen from the pole. They close up after $m$ lobes and $n$ rounds about the pole, here for $(m,n)=(3,2)$ and $(5,3)$; one period of the curvature is in red. Rotating such a curve gives a closed surface, never embedded.'
   body:
     - >-
       Imagine two surfaces in $\mathbb{R}^3$, one called $M$ made of rubber and the other,
@@ -86,7 +88,7 @@
       it relates the geometry of the submanifold to the curvature of the ambient space.
       Two famous conjectures guide the field:
     - - "Chen's conjecture: every biharmonic submanifold of a Euclidean space is minimal. It is still open in general."
-      - "The Caddeo–Montaldo–Oniciuc conjecture: every proper biharmonic submanifold of a sphere has constant mean curvature."
+      - "The Balmuş–Montaldo–Oniciuc conjecture: every proper biharmonic submanifold of a sphere has constant mean curvature."
     - >-
       Typical examples of proper biharmonic submanifolds in spheres are the small hypersphere
       $\mathbb{S}^{n}(1/\sqrt2)\subset\mathbb{S}^{n+1}$ and the generalised Clifford tori

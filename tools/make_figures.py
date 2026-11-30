@@ -685,9 +685,75 @@ def biharmonic_parallel():
     save("biharmonic-parallel.svg", svg(body))
 
 
+def closed_biconservative():
+    """S. Montaldo, A. Pampano, Comm. Anal. Geom. 31 (2023): closed profile curves in S^2 of the closed
+    non-CMC biconservative surfaces of S^3 (their Fig. 2, (m,n) = (3,2) and (5,3)), seen from the pole.
+    With rho = 1 and u = kappa^(1/2):
+    u_s^2 = (4/9) u^2 (16 d u^3 - 9 u^4 - 1), and d is fixed by the closure condition I(d) = 2 n pi / m."""
+    def roots(d):
+        Q = lambda u: 16 * d * u ** 3 - 9 * u ** 4 - 1
+        def bis(a, b):
+            fa = Q(a) > 0
+            for _ in range(200):
+                m = (a + b) / 2
+                if (Q(m) > 0) == fa:
+                    a = m
+                else:
+                    b = m
+            return (a + b) / 2
+        return bis(0, 4 * d / 3), bis(4 * d / 3, 4 * d)
+
+    def period(d, N):  # u and the increments of psi over one period of the curvature
+        b, a = roots(d)
+        us, dps = [], []
+        for i in range(N):
+            th = 2 * math.pi * (i + 0.5) / N
+            u = b + (a - b) * (1 - math.cos(th)) / 2
+            P = (16 * d * u ** 3 - 9 * u ** 4 - 1) / ((u - b) * (a - u))
+            us.append(u)
+            dps.append(-18 * math.sqrt(d) * u ** 2.5 / ((16 * d * u ** 3 - 1) * math.sqrt(P)) * 2 * math.pi / N)
+        return us, dps
+
+    def solve(m, n):
+        lo, hi = 27 ** 0.25 / 4 + 1e-9, 50
+        for _ in range(60):
+            mid = (lo + hi) / 2
+            if -sum(period(mid, 2000)[1]) > 2 * n * math.pi / m:
+                lo = mid
+            else:
+                hi = mid
+        return (lo + hi) / 2
+
+    def curve(m, n, N):  # the profile curve in S^3: points (x1, x3, x4) (x2 = 0), one period after another
+        d = solve(m, n)
+        us, dps = period(d, N)
+        pts, psi = [], 0.0
+        for _ in range(m):
+            for u, dp in zip(us, dps):
+                psi += dp
+                r = 1 / (4 * math.sqrt(d) * u ** 1.5)
+                w = math.sqrt(16 * d * u ** 3 - 1) * r
+                pts.append((r, w * math.sin(psi), w * math.cos(psi)))
+        return pts + [pts[0]]
+
+    body = ""
+    # Fig. 2: the closed profile curves on S^2 (the axis of the rotation points up), one period in red
+    for (m, n), (cx, cy) in (((3, 2), (152, 140)), ((5, 3), (448, 140))):
+        v = View(rot=0.5, tilt=1.38, scale=128, cx=cx, cy=cy)
+        g, rng = wire(v, sphere_grid((0, 0, 0), 1, 8, 16), GREY, 0.8, 0.10, 0.45)
+        c = [(p[1], p[2], p[0]) for p in curve(m, n, 240)]
+        per = len(c) // m
+        rest, _ = wire(v, [c[per:]], NAVY, 2.2, 0.9, 0.9, rng)     # the curve lies in the visible hemisphere
+        one, _ = wire(v, [c[:per + 1]], RED, 3.4, 1, 1, rng)
+        body += f'<circle cx="{cx}" cy="{cy}" r="128" fill="none" stroke="{NAVY}" stroke-width="1"/>' + g + rest + one
+        body += text(cx, cy + 165, f"m = {m}, n = {n}", 24, NAVY)
+
+    save("closed-biconservative.svg", svg(body, h=330))
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     for fig in (harmonic_map, catenoid, contact_planes, reeb_component, fubini_study, hodge_diamond,
                 double_complex, poincare_disc, loxodrome, enneper, hopf, nodal_square, nodal_disc,
-                yang_baxter, biharmonic_torus, r_harmonic_parallels, chm_family, biharmonic_parallel):
+                yang_baxter, biharmonic_torus, r_harmonic_parallels, chm_family, biharmonic_parallel, closed_biconservative):
         fig()
