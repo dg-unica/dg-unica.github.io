@@ -1003,7 +1003,7 @@
   year: 2017
   url: "https://doi.org/10.1007/s10455-016-9522-4"
   arxiv: "https://arxiv.org/abs/1402.2089"
-  topics: [kahler-geometry, complex-cohomology, holomorphic-isometries]
+  topics: [kahler-geometry, holomorphic-isometries]
 - authors: "S. Bonzio, A. Loi, L. Peruzzi"
   title: "The first law of cubology for the Rubik's Revenge"
   journal: "Math. Slovaca"
@@ -1115,7 +1115,7 @@
   year: 2016
   url: "https://doi.org/10.1016/j.difgeo.2016.03.006"
   arxiv: "https://arxiv.org/abs/1508.02862"
-  topics: [kahler-geometry, complex-cohomology]
+  topics: [kahler-geometry]
 - authors: "A. Loi, M. Zedda"
   title: "On Calabi's diastasis function of the cigar metric"
   journal: "J. Geom. Phys."
@@ -1281,7 +1281,7 @@
   year: 2015
   url: "https://doi.org/10.1016/j.jmaa.2015.05.082"
   arxiv: "https://arxiv.org/abs/1501.04576"
-  topics: [harmonic-maps, complex-cohomology]
+  topics: [harmonic-maps]
 - authors: "S. Montaldo, A. Ratto"
   title: "Biharmonic curves into quadrics"
   journal: "Glasg. Math. J."
@@ -1377,7 +1377,7 @@
   year: 2014
   url: "https://doi.org/10.1142/S0219887814600299"
   arxiv: "https://arxiv.org/abs/1311.7648"
-  topics: [contact-geometry, complex-cohomology]
+  topics: [contact-geometry]
 - authors: "R. Caddeo, S. Montaldo, C. Oniciuc, P. Piu"
   title: "Surfaces in three-dimensional space forms with divergence-free stress-bienergy tensor"
   journal: "Ann. Mat. Pura Appl. (4)"
@@ -2068,7 +2068,7 @@
   year: 2008
   url: "https://doi.org/10.1007/s11856-008-1064-4"
   arxiv: "https://arxiv.org/abs/math/0701155"
-  topics: [harmonic-maps, complex-cohomology]
+  topics: [harmonic-maps]
 - authors: "E. Loubeau, S. Montaldo, C. Oniciuc"
   title: "The stress-energy tensor for biharmonic maps"
   journal: "Math. Z."
@@ -2350,7 +2350,7 @@
   year: 2004
   url: "https://doi.org/10.1155/S1073792804141974"
   arxiv: "https://arxiv.org/abs/math/0407442"
-  topics: [contact-geometry, complex-cohomology]
+  topics: [contact-geometry]
 - authors: "C. Arezzo, A. Loi"
   title: "Moment maps, scalar curvature and quantization of Kähler manifolds"
   journal: "Commun. Math. Phys."
@@ -2543,7 +2543,7 @@
   year: 2000
   url: "https://doi.org/10.1017/S0017089500010041"
   arxiv: ""
-  topics: [harmonic-maps, complex-cohomology]
+  topics: [harmonic-maps]
 - authors: "A. Fardoun, A. Ratto, R. Regbaoui"
   title: "On the heat flow for harmonic maps with potential"
   journal: "Ann. Global Anal. Geom."

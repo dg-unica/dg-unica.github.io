@@ -131,7 +131,7 @@ def guess_topics(text, msc):
            "hermitian symmetric", "projective space", "flag manifold", "symmetric domain", "balanced metric"):
         topics.append("kahler-geometry")
     if (has("cohomolog", "massey", "lefschetz", "dolbeault", "almost complex", "bott-chern",
-           "aeppli", "hodge", "betti") or re.search(r"\bformal", t)):  # "formal" but not "conformal"
+           "aeppli", "betti") or (has("hodge") and not has("hodge manifold")) or re.search(r"\bformal", t)):  # "formal" but not "conformal"
         topics.append("complex-cohomology")
     if has("holomorphic isometr", "kähler immersion", "kaehler immersion", "diastasis", "projectively induced",
            "relatives", "complex space form", "isometric immersion", "holomorphic immersion", "induced by"):

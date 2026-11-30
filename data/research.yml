@@ -6,6 +6,8 @@
 #   icon      symbol shown on the cards
 #   text      one-sentence summary (shown on the Research page)
 #   people    names of the members working on the topic (must match people.yml)
+#   selected  the papers shown under "Selected publications": their url (DOI address) as in
+#             publications.yml. Without this list the page shows the 6 most recent papers.
 #   figures   images with captions (files in assets/img/research/)
 #   body      paragraphs of the topic page
 #
@@ -21,11 +23,22 @@
     Riemannian manifolds: existence, stability, index and nullity, biharmonic and
     biconservative submanifolds.
   people: ["Stefano Montaldo", "Andrea Ratto", "Irene Onnis", "Antonio Sanna"]
+  selected:   # the papers shown under "Selected publications" (their DOI address, as in publications.yml)
+    - "https://doi.org/10.4310/CAG.2023.v31.n2.a2"   # 2023, On the existence of closed biconservative surfaces in space 
+    - "https://www.sciencedirect.com/science/article/pii/S0001870820302620"   # 2020, Higher order energy functionals
+    - "https://doi.org/10.1007/s12220-014-9551-9"   # 2016, Biconservative surfaces
+    - "https://doi.org/10.1007/s11856-008-1064-4"   # 2008, Classification results for biharmonic submanifolds in sphere
+    - "https://doi.org/10.1007/s00209-007-0236-y"   # 2008, The stress-energy tensor for biharmonic maps
+    - "https://doi.org/10.1007/BF02764073"   # 2002, Biharmonic submanifolds in spheres
   figures:
     - src: "assets/img/research/catenoid.svg"
       caption: 'The catenoid, a minimal and hence harmonic immersion in $\mathbb{R}^3,$ with its neck circle in red.'
     - src: "assets/img/research/biharmonic-torus.svg"
-      caption: 'The maps $(\gamma,\vartheta)\mapsto(k\gamma,\alpha)$ from the flat torus $\mathbb{T}^2$ to $\mathbb{S}^2$. Onto the equator ($\alpha=\pi/2$) the map is harmonic; onto the parallel $\mathbb{S}^1(1/\sqrt2)$ ($\alpha=\pi/4$, in red) it is proper biharmonic. Both have degree zero: a biharmonic map $\mathbb{T}^2\to\mathbb{S}^2$ of degree $\pm1$ is still to be found.'
+      caption: 'The maps $(\gamma,\vartheta)\mapsto(k\gamma,\alpha)$ from the flat torus $\mathbb{T}^2$ to $\mathbb{S}^2$. Onto the equator ($\alpha=\pi/2$) the map is harmonic; onto the parallel $\mathbb{S}^1(1/\sqrt2)$ ($\alpha=\pi/4$, in red) it is proper biharmonic.'
+    - src: "assets/img/research/r-harmonic-parallels.svg"
+      caption: 'In $\mathbb{S}^2$ the parallel of radius $1/\sqrt{r}$ is a proper $r$-harmonic curve. For $r=1$ it is the equator, a geodesic and hence harmonic; for $r=2$ it is the biharmonic parallel $\mathbb{S}^1(1/\sqrt2)$. As $r$ grows the parallel climbs towards the north pole.'
+    - src: "assets/img/research/biharmonic-parallel.svg"
+      caption: 'The surface of revolution $N^2\subset\mathbb{R}^3$ with profile curve $(\alpha,0,\tan(\alpha-\pi/2))$, $0<\alpha<\pi$. The map $\varphi_\alpha:\mathbb{S}^1\to N^2$ onto the parallel of radius $\alpha$ is never harmonic, but it is biharmonic when $\sin^4\alpha+2\alpha\cot\alpha+1=0$, that is for $\alpha=\alpha_0\approx1.98$ (in red). Thus every $\varphi_\alpha$ is homotopic to the proper biharmonic map $\varphi_{\alpha_0}$.'
   body:
     - >-
       Imagine two surfaces in $\mathbb{R}^3$, one called $M$ made of rubber and the other,
@@ -135,6 +148,13 @@
     Contact metric structures and their curvature, contact and symplectic pairs, foliations,
     intrinsically harmonic forms, and the interplay between contact topology and Riemannian geometry.
   people: ["Gianluca Bande", "Beniamino Cappelletti Montano"]
+  selected:   # the papers shown under "Selected publications" (their DOI address, as in publications.yml)
+    - "https://doi.org/10.4310/JSG.2015.v13.n4.a7"   # 2015, Symplectic capacities of Hermitian symmetric spaces of compa
+    - "https://doi.org/10.1142/S0129055X13430022"   # 2013, A survey on cosymplectic geometry
+    - "https://doi.org/10.1016/j.aim.2007.10.009"   # 2008, Symplectic duality of symmetric spaces
+    - "https://doi.org/10.1090/S0002-9947-05-03808-0"   # 2006, The geometry of symplectic pairs
+    - "https://doi.org/10.2748/tmj/1119888338"   # 2005, Contact pairs
+    - "https://doi.org/10.1155/S1073792804141974"   # 2004, Stability theorems for symplectic and contact pairs
   figures:
     - src: "assets/img/research/contact-planes.svg"
       caption: 'The standard contact structure $\ker(dz-y\,dx)$ on $\mathbb{R}^3$: the planes twist as one moves along the $y$-axis.'
@@ -236,6 +256,13 @@
     Kähler–Ricci solitons), homogeneous spaces, quantization, Bergman kernels and
     balanced metrics.
   people: ["Andrea Loi", "Roberto Mossa", "Fabio Zuddas", "Matteo Palmieri"]
+  selected:   # the papers shown under "Selected publications" (their DOI address, as in publications.yml)
+    - "https://doi.org/10.2422/2036-2145.202511_001"   # 2026, Kähler duality and projective embeddings
+    - "https://link.springer.com/article/10.1007/s00209-017-2033-6"   # 2018, Two conjectures on Ricci-flat Kähler metrics
+    - "https://doi.org/10.1090/S0002-9947-2012-05587-5"   # 2012, Scalar curvature and asymptotic Chow stability of projective
+    - "https://doi.org/10.1007/s00208-010-0554-y"   # 2011, Kähler-Einstein submanifolds of the infinite dimensional pro
+    - "https://doi.org/10.2422/2036-2145.2010.3.02"   # 2010, Kähler manifolds and their relatives
+    - "https://doi.org/10.1007/s00220-004-1053-3"   # 2004, Moment maps, scalar curvature and quantization of Kähler man
   figures:
     - src: "assets/img/research/fubini-study.svg"
       caption: 'With the Fubini–Study metric, $\mathbb{C}\mathrm{P}^1$ is a round sphere; stereographic projection identifies it, minus a point, with $\mathbb{C}$.'
@@ -330,6 +357,13 @@
     Dolbeault, Bott–Chern and Aeppli cohomologies, the $\partial\bar\partial$-lemma, formality
     and higher operations, and cohomology of almost complex manifolds.
   people: ["Giovanni Placini", "Beniamino Cappelletti Montano", "Antonio Contrò", "Micaela Mura", "Vittoria Piriottu"]
+  selected:   # the papers shown under "Selected publications" (their DOI address, as in publications.yml)
+    - "https://doi.org/10.1112/topo.70107"   # 2026, Nontrivial Massey products on compact Kähler manifolds
+    - "https://link.springer.com/article/10.1007/s00029-022-00792-0"   # 2022, Maximally non-integrable almost complex structures: an h-pri
+    - "https://doi.org/10.1112/blms.12667"   # 2022, Sasaki structures distinguished by their basic Hodge numbers
+    - "https://doi.org/10.1007/s11856-021-2088-2"   # 2021, Almost formality of quasi-Sasakian and Vaisman manifolds wit
+    - "https://www.ams.org/journals/tran/2019-371-02/S0002-9947-2018-07525-0/"   # 2019, Hard Lefschetz theorem for Vaisman manifolds
+    - "https://projecteuclid.org/journals/journal-of-differential-geometry/volume-101/issue-1/Hard-Lefschetz-theorem-for-Sasakian-manifolds/10.4310/jdg/1433975483.full"   # 2015, Hard Lefschetz theorem for Sasakian manifolds
   figures:
     - src: "assets/img/research/hodge-diamond.svg"
       caption: 'The Hodge diamond of a compact Kähler surface. Conjugation and Serre duality make it symmetric, and the Lefschetz map $L=[\omega]\wedge\cdot$ links $H^1$ and $H^3$.'
@@ -417,6 +451,13 @@
     Kähler immersions into finite and infinite-dimensional complex space forms and into
     homogeneous spaces, Calabi's diastasis function, relatives and rigidity questions.
   people: ["Andrea Loi", "Roberto Mossa", "Fabio Zuddas", "Giovanni Placini"]
+  selected:   # the papers shown under "Selected publications" (their DOI address, as in publications.yml)
+    - "https://doi.org/10.1215/21562261-2024-0039"   # 2026, On weak and strict relatives Kähler manifolds
+    - "https://doi.org/10.4310/MRL.250728235154"   # 2025, Gromov-Hausdorff limits and holomorphic isometries
+    - "https://doi.org/10.1090/proc/16335"   # 2023, Holomorphic isometries into homogeneous bounded domains
+    - "https://doi.org/10.2748/tmj.20191211"   # 2021, Ricci flat Calabi's metric is not projectively induced
+    - "https://doi.org/10.1007/978-3-319-99483-3"   # 2018, Kähler immersions of Kähler manifolds into complex space for
+    - "https://doi.org/10.4310/AJM.2012.v16.n3.a7"   # 2012, Kähler immersions of homogeneous Kähler manifolds into compl
   figures:
     - src: "assets/img/research/poincare-disc.svg"
       caption: 'The unit disc, the complex hyperbolic line, with some geodesics of its Bergman metric.'
@@ -511,11 +552,20 @@
     in homogeneous three-dimensional spaces; loxodromes, Ricci surfaces and the
     Weierstrass representation.
   people: ["Stefano Montaldo", "Irene Onnis", "Luigi Provenzano"]
+  selected:   # the papers shown under "Selected publications" (their DOI address, as in publications.yml)
+    - "https://doi.org/10.1016/j.jmaa.2026.130898"   # 2026, Spherical Ricci tori with rotational symmetry
+    - "https://doi.org/10.1007/s10231-025-01578-9"   # 2025, A family of higher genus complete minimal surfaces that incl
+    - "https://link.springer.com/article/10.1007/s10231-021-01143-0"   # 2022, Bour's theorem and helicoidal surfaces with constant mean cu
+    - "https://link.springer.com/article/10.1007/s11856-014-1055-6"   # 2014, Helix surfaces in the Berger sphere
+    - "https://projecteuclid.org/journals/illinois-journal-of-mathematics/volume-53/issue-2/On-the-Björling-problem-in-a-three-dimensional-Lie-group/10.1215/ijm/1266934786.full"   # 2009, On the Björling problem in a three-dimensional Lie group
+    - "https://doi.org/10.1017/S001708950400179X"   # 2004, Invariant CMC surfaces in …
   figures:
     - src: "assets/img/research/loxodrome.svg"
       caption: 'A loxodrome on the sphere meets every meridian at the same angle.'
     - src: "assets/img/research/enneper.svg"
       caption: 'Enneper''s minimal surface, given by the Weierstrass data $g(z)=z$, $\omega=dz$.'
+    - src: "assets/img/research/chm-genus-two.svg"
+      caption: 'A genus two minimal surface $\Sigma_{2,t}$, $t=0.8$, of the family constructed by I. I. Onnis, B. C. Valério and J. A. M. Vilhena (2025), which deforms the Costa–Hoffman–Meeks surface ($t=1$). It has two Enneper-type ends and a middle planar end, and it is made of 12 congruent pieces: one of them is shown in red.'
   body:
     - >-
       The classical differential geometry of surfaces in Euclidean space is full of beautiful
@@ -625,6 +675,13 @@
     Geometry and topology of Sasakian and Vaisman manifolds: Hard Lefschetz theorems,
     fundamental groups, $\eta$-Einstein structures, approximation and immersion results.
   people: ["Gianluca Bande", "Beniamino Cappelletti Montano", "Andrea Loi", "Giovanni Placini"]
+  selected:   # the papers shown under "Selected publications" (their DOI address, as in publications.yml)
+    - "https://doi.org/10.1007/s10231-026-01697-x"   # 2026, Approximation results for compact Vaisman manifolds
+    - "https://doi.org/10.1007/s10231-024-01501-8"   # 2025, Sasaki versus Kähler groups
+    - "https://doi.org/10.1007/s00209-024-03529-1"   # 2024, Immersions into Sasakian space forms
+    - "https://link.springer.com/article/10.1007/s10231-020-00959-6"   # 2020, …-Einstein Sasakian immersions in non-compact Sasakian space
+    - "https://doi.org/10.1007/s10231-015-0496-9"   # 2016, Nearly Sasakian geometry and …-structures
+    - "https://doi.org/10.1093/imrn/rnu144"   # 2015, Sasakian nilmanifolds
   figures:
     - src: "assets/img/research/hopf-fibration.svg"
       caption: 'Hopf fibres on a torus are Villarceau circles, and any two of them are linked.'
@@ -716,6 +773,13 @@
     Spectrum of the Laplacian and of the Steklov operator on Riemannian manifolds:
     eigenvalue bounds, isoperimetric inequalities, nodal sets and the influence of geometry.
   people: ["Luigi Provenzano"]
+  selected:   # the papers shown under "Selected publications" (DOI address as in publications.yml, or arXiv address as in preprints.yml)
+    - "https://doi.org/10.1112/plms.70179"   # 2026, The role of the curvature of a surface in the shape of the solutions
+    - "https://doi.org/10.4171/JEMS/1722"   # 2025, Nonexistence of Courant-type nodal domain bounds (Dirichlet-to-Neumann)
+    - "https://doi.org/10.1016/j.matpur.2024.103632"   # 2024, A reverse Faber-Krahn inequality for the magnetic Laplacian
+    - "https://doi.org/10.4171/JST/250"   # 2019, Weyl-type bounds for Steklov eigenvalues
+    - "https://arxiv.org/abs/2603.04236"   # preprint 2026, On the isoperimetric inequality for the first positive Neumann eigenvalue on the sphere
+    - "https://arxiv.org/abs/2503.16940"   # preprint 2025, Magnetic ground states and the conformal class of a surface
   figures:
     - src: "assets/img/research/chladni.png"
       caption: 'Chladni figures: level lines of Neumann eigenfunctions of a round and of a square plate. The nodal lines, in red, are where the sand gathers.'

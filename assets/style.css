@@ -282,3 +282,5 @@ footer .foot-right .foot-addr { text-align: right; }
 .visitors ul { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
 /* onnis.jpg is already cropped to a tight circle: show it whole, without the extra zoom */
 .avatar img[src$="onnis.jpg"] { transform: none; }
+/* three or more figures do not fit in a sticky column: let them scroll with the text */
+.figures:has(figure:nth-child(3)) { position: static; }

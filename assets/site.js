@@ -215,7 +215,7 @@ const pages = {
   },
 
   async topic(main) {
-    const [research, people, pubs] = await Promise.all([load("research"), load("people"), load("publications")]);
+    const [research, people, pubs, pre] = await Promise.all([load("research"), load("people"), load("publications"), load("preprints").catch(() => ({}))]);
     const slug = new URLSearchParams(location.search).get("t");
     const i = research.findIndex((t) => t.slug === slug);
     if (i < 0) { location.replace("research.html"); return; }
@@ -224,6 +224,14 @@ const pages = {
     const everyone = [...people.faculty, ...people.junior];
     const members = (t.people || []).map((n) => everyone.find((p) => p.name === n) || { name: n });
     const related = pubs.filter((p) => (p.topics || []).includes(t.slug));
+    // "selected" in research.yml lists the DOI addresses of the papers to show; without it, the 6 most recent
+    // an arXiv address picks a preprint; once the paper is published, its journal version is shown instead
+    const preprintRow = (u) => {
+      const q = (pre.preprints || []).find((x) => x.url === u);
+      return q && { authors: q.authors.split(/,\s*/).map((n) => n.replace(/^([A-ZÀ-Ý])[a-zà-ÿ]+\s+/, "$1. ")).join(", "), title: q.title, url: q.url, journal: "Preprint", details: `(${String(q.date).slice(0, 4)})`, arxiv: q.url };
+    };
+    const chosen = (t.selected || []).map((u) => pubs.find((p) => p.url === u || p.arxiv === u) || preprintRow(u)).filter(Boolean);
+    const shown = chosen.length ? chosen : related.slice(0, 6);
     const prev = research[(i - 1 + research.length) % research.length], next = research[(i + 1) % research.length];
     main.innerHTML = `
       <section class="page-head"><div class="wrap">
@@ -237,7 +245,7 @@ const pages = {
         ${t.figures?.length ? `<aside class="figures">${t.figures.map((f) => `<figure><img src="${esc(f.src)}" alt="${esc(f.caption)}" loading="lazy"><figcaption>${esc(f.caption)}</figcaption></figure>`).join("")}</aside>` : ""}
       </div></section>
       ${members.length ? `<section class="block"><div class="wrap"><h2>People</h2><div class="grid cols-4">${members.map(personCard).join("")}</div></div></section>` : ""}
-      ${related.length ? `<section class="block"><div class="wrap"><div class="section-title"><h2>Recent publications</h2>${related.length > 6 ? `<a href="publications.html?topic=${encodeURIComponent(t.slug)}">All ${related.length} papers →</a>` : ""}</div><ul class="list">${related.slice(0, 6).map(pubRow).join("")}</ul></div></section>` : ""}
+      ${shown.length ? `<section class="block"><div class="wrap"><div class="section-title"><h2>${chosen.length ? "Selected publications" : "Recent publications"}</h2>${related.length > shown.length ? `<a href="publications.html?topic=${encodeURIComponent(t.slug)}">All ${related.length} papers →</a>` : ""}</div><ul class="list">${shown.map(pubRow).join("")}</ul></div></section>` : ""}
       <section class="block"><div class="wrap topic-nav">
         <a class="card" href="${topicUrl(prev)}"><span class="meta">← Previous</span><br>${esc(prev.title)}</a>
         <a class="card" href="${topicUrl(next)}" style="text-align:right"><span class="meta">Next →</span><br>${esc(next.title)}</a>
@@ -559,6 +567,128 @@ function drawSurface(canvas) {
     drawChladni(c);
     if (cap) cap.insertAdjacentHTML("beforeend",
       ` <a href="${VIDEO}" target="_blank" rel="noopener" style="color:#2a3a64">Watch a real Chladni plate</a>.`);
+  });
+  new MutationObserver(swap).observe(document.documentElement, { childList: true, subtree: true });
+})();
+
+/* ---------- Harmonic maps: animated r-harmonic parallels of S^2 ---------- */
+// Replaces assets/img/research/r-harmonic-parallels.svg with an animation: the parallel of radius 1/√r
+// of the unit sphere, which is r-harmonic, climbs from the equator (r = 1) to r = 8.
+// Without this block the page shows the static image.
+(() => {
+  function drawParallels(canvas) {
+    const ctx = canvas.getContext("2d");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const NAVY = "#2a3a64", RED = "#8e2f33", GREY = "#8a93a8";
+    const E = (25 * Math.PI) / 180, ce = Math.cos(E), se = Math.sin(E);
+    const RMAX = 8, HOLD = 1.9, MOVE = 1.2, END = 3.0, FADE = 0.6;
+    const CYCLE = (RMAX - 1) * (HOLD + MOVE) + END + FADE;
+    const N = 240;
+    const name = (k) => k === 1 ? "harmonic (the equator)" : k === 2 ? "biharmonic" : k === 3 ? "triharmonic" : `${k}-harmonic`;
+    const ease = (s) => s * s * (3 - 2 * s);
+
+    // the curve t -> P(t) on the unit sphere, solid where visible and dashed where hidden
+    function curve(P, cx, cy, R, color, width, alpha) {
+      for (const front of [false, true]) {
+        ctx.beginPath();
+        let pen = false;
+        for (let i = 0; i <= N; i++) {
+          const [x, y, z] = P((2 * Math.PI * i) / N);
+          if ((-y * ce + z * se >= 0) === front) {
+            const X = cx + R * x, Y = cy - R * (y * se + z * ce);
+            pen ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y);
+            pen = true;
+          } else pen = false;
+        }
+        ctx.setLineDash(front ? [] : [3, 4]);
+        ctx.globalAlpha = alpha * (front ? 1 : 0.35);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+    }
+    const parallel = (r) => {
+      const h = Math.sqrt(1 - 1 / r), p = 1 / Math.sqrt(r);
+      return (t) => [p * Math.cos(t), p * Math.sin(t), h];
+    };
+
+    function scene(w, h, r, trail, label, labelAlpha) {
+      const fs = Math.max(13, Math.min(22, w / 20));
+      const R = Math.min(w * 0.42, (h - fs * 3.1 - 10) / 2), cx = w / 2, cy = h - R - 6;
+      const g = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.4, R * 0.1, cx, cy, R);
+      g.addColorStop(0, "#ffffff");
+      g.addColorStop(1, "#dfe5f1");
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, 2 * Math.PI);
+      ctx.fillStyle = g;
+      ctx.fill();
+      ctx.strokeStyle = NAVY;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      for (let k = 0; k < 6; k++) {
+        const ph = (k * Math.PI) / 6;
+        curve((t) => [Math.cos(t) * Math.cos(ph), Math.cos(t) * Math.sin(ph), Math.sin(t)], cx, cy, R, GREY, 0.7, 0.5);
+      }
+      for (const k of trail) curve(parallel(k), cx, cy, R, RED, 1.3, 0.5);
+      curve(parallel(r), cx, cy, R, RED, 2.6, 1);
+      ctx.beginPath();
+      ctx.arc(cx, cy - R * ce, 2.5, 0, 2 * Math.PI);
+      ctx.fillStyle = NAVY;
+      ctx.fill();
+
+      ctx.textBaseline = "alphabetic";
+      ctx.globalAlpha = labelAlpha;
+      ctx.fillStyle = RED;
+      ctx.font = `italic ${fs * 1.25}px Georgia, 'Times New Roman', serif`;
+      ctx.fillText(label[0], 10, fs * 1.4);
+      ctx.font = `italic ${fs * 0.85}px Georgia, 'Times New Roman', serif`;
+      ctx.fillText(label[1], 10, fs * 2.5);
+      ctx.globalAlpha = 1;
+    }
+
+    let visible = true;
+    if ("IntersectionObserver" in window)
+      new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(canvas);
+    const t0 = performance.now();
+    function frame(now) {
+      if (visible || reduce) {
+        const dpr = devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
+        if (canvas.width !== Math.round(w * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        if (reduce) {
+          scene(w, h, RMAX, [1, 2, 3, 4, 5, 6, 7], ["r = 1, 2, …, 8", "the parallel of radius 1/√r is r-harmonic"], 1);
+        } else {
+          let t = ((now - t0) / 1000) % CYCLE, k = 1;
+          while (k < RMAX && t >= HOLD + MOVE) { t -= HOLD + MOVE; k++; }
+          let r = k, alpha = 1, shown = k;
+          if (k < RMAX && t > HOLD) {                 // moving from r = k to r = k + 1
+            const s = ease((t - HOLD) / MOVE);
+            r = k + s;
+            alpha = Math.abs(1 - 2 * s);
+            shown = s < 0.5 ? k : k + 1;
+          } else if (k === RMAX && t > END) {        // fade out before starting again
+            alpha = 1 - (t - END) / FADE;
+          }
+          const trail = [];
+          for (let j = 1; j < shown && j < r; j++) trail.push(j);
+          ctx.globalAlpha = 1;
+          scene(w, h, r, trail, [`r = ${shown}`, `${name(shown)}, radius 1/√${shown}`], Math.max(0, alpha));
+        }
+      }
+      if (!reduce) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  const swap = () => document.querySelectorAll('img[src$="r-harmonic-parallels.svg"]').forEach((img) => {
+    const c = document.createElement("canvas");
+    c.style.cssText = "width:100%;aspect-ratio:1/1;display:block";
+    c.setAttribute("aria-label", img.alt);
+    img.replaceWith(c);
+    drawParallels(c);
   });
   new MutationObserver(swap).observe(document.documentElement, { childList: true, subtree: true });
 })();

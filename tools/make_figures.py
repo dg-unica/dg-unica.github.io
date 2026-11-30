@@ -493,9 +493,201 @@ def biharmonic_torus():
     save("biharmonic-torus.svg", svg(body))
 
 
+def r_harmonic_parallels():
+    """The parallels of radius 1/sqrt(r) of the unit sphere S^2, r = 1..8: each one is r-harmonic.
+    Static version: assets/site.js replaces it with an animation."""
+    cx, cy, R, e = 250, 262, 170, math.radians(25)
+    ce, se = math.cos(e), math.sin(e)
+    proj = lambda x, y, z: (cx + R * x, cy - R * (y * se + z * ce))
+    vis = lambda x, y, z: -y * ce + z * se >= 0
+
+    def curve(pts, color, width, dash_hidden=True, alpha=1.0):
+        out, front, back = "", [], []
+        for seg_vis in (False, True):
+            d, pen = "", False
+            for P in pts:
+                if vis(*P) == seg_vis:
+                    X, Y = proj(*P)
+                    d += f"{'L' if pen else 'M'}{X:.1f} {Y:.1f}"
+                    pen = True
+                else:
+                    pen = False
+            if d:
+                extra = ' stroke-dasharray="3 4"' if not seg_vis and dash_hidden else ""
+                a = alpha if seg_vis else alpha * 0.35
+                out += (f'<path d="{d}" stroke="{color}" stroke-width="{width}" fill="none" '
+                        f'stroke-opacity="{a:.2f}" stroke-linecap="round"{extra}/>')
+        return out
+
+    N = 240
+    body = (f'<defs><radialGradient id="sph" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/>'
+            f'<stop offset="1" stop-color="#dfe5f1"/></radialGradient></defs>'
+            f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="url(#sph)" stroke="{NAVY}" stroke-width="1.6"/>')
+    for k in range(6):                                   # meridians
+        ph = k * math.pi / 6
+        pts = [(math.cos(t) * math.cos(ph), math.cos(t) * math.sin(ph), math.sin(t))
+               for t in (2 * math.pi * i / N for i in range(N + 1))]
+        body += curve(pts, GREY, 0.8, alpha=0.5)
+    for r in range(1, 9):
+        h, rho = math.sqrt(1 - 1 / r), 1 / math.sqrt(r)
+        pts = [(rho * math.cos(t), rho * math.sin(t), h) for t in (2 * math.pi * i / N for i in range(N + 1))]
+        body += curve(pts, RED, 2.4 if r in (1, 2, 8) else 1.3, alpha=1 if r in (1, 2, 8) else 0.6)
+    X, Y = proj(0, 0, 1)
+    body += f'<circle cx="{X:.1f}" cy="{Y:.1f}" r="3" fill="{NAVY}"/>'
+    for r, lab in ((1, "r = 1, harmonic"), (2, "r = 2, biharmonic"), (8, "r = 8")):
+        h, rho = math.sqrt(1 - 1 / r), 1 / math.sqrt(r)
+        X, Y = proj(rho, 0, h)
+        body += text(X + (34 if r == 8 else 10), Y + (2 if r == 8 else 6), lab, 19, RED, anchor="start")
+    save("r-harmonic-parallels.svg", svg(body))
+
+
+def chm_family(k=2, t=0.8, c=1.065926062):
+    """A genus-two member of the family Sigma_{k,t} of I. I. Onnis, B. C. Valerio, J. A. M. Vilhena,
+    Ann. Mat. Pura Appl. 204 (2025), 2433-2451 (their Fig. 2b): t = 1 gives the Costa-Hoffman-Meeks surface.
+    Weierstrass data on w^(k+1) = z^k (z^2-1):  g = c (z^2-1)/((z^2-t^2) w),  eta = (z^2-t^2)^2/(z^2-1)^2 (z/w)^k dz,
+    with c = c(k,t) from their formula (33). One fundamental piece (z in the first quadrant) is computed and
+    the other 11 are obtained with the symmetry group (shown in navy; the computed piece is in red)."""
+    import cmath
+    gx = [(-0.9324695142, 0.1713244924), (-0.6612093865, 0.3607615730), (-0.2386191861, 0.4679139346),
+          (0.2386191861, 0.4679139346), (0.6612093865, 0.3607615730), (0.9324695142, 0.1713244924)]
+
+    def phi(z):
+        w = cmath.exp((k * cmath.log(z) + cmath.log(z * z - 1)) / (k + 1))
+        z2 = z * z
+        eta = (z2 - t * t) ** 2 / (z2 - 1) ** 2 * (z / w) ** k
+        g2eta = c * c * z ** k / w ** (k + 2)
+        return ((eta - g2eta) / 2, 1j * (eta + g2eta) / 2, c * (z2 - t * t) / (z2 - 1) ** 2)
+
+    def X(z, base=1j, M=30):  # Re of the integral from i to z along a segment, finer near z
+        s = [0j, 0j, 0j]
+        nodes = [1 - (1 - m / M) ** 3 for m in range(M + 1)]
+        for a, b in zip(nodes, nodes[1:]):
+            p, q = base + (z - base) * a, base + (z - base) * b
+            h, m = (q - p) / 2, (p + q) / 2
+            for x, wt in gx:
+                f = phi(m + h * x)
+                for i in range(3):
+                    s[i] += wt * h * f[i]
+        return [v.real for v in s]
+
+    th = math.pi / (k + 1)
+    # translate so that z > 1 maps into the plane x2 = 0 and 0 < z < 1 into the vertical plane at angle -theta
+    s1 = [X(complex(1.3 + 0.3 * i, 0)) for i in range(8)]
+    s2 = [X(complex(0.1 + 0.1 * i, 0)) for i in range(8)]
+    b2 = sum(p[1] for p in s1) / len(s1)
+    b1 = sum(math.sin(th) * p[0] + math.cos(th) * (p[1] - b2) for p in s2) / len(s2) / math.sin(th)
+    tr = lambda p: (p[0] - b1, p[1] - b2, p[2])
+    d = tr(X(3j))                      # the imaginary axis maps to a straight line through the origin
+    n = math.hypot(d[0], d[1])
+    d = (d[0] / n, d[1] / n, 0)
+
+    # bipolar coordinates on the first quadrant: tau -> infinity is the end z = 1; |z| <= R cuts the planar end
+    R, tau_max, ns, nt = 6.0, 2.6, 20, 16
+    bip = lambda sg, tu: 1j / cmath.tan((sg + 1j * tu) / 2)
+    G = []
+    for i in range(ns):
+        sg = 1e-6 + (math.pi - 2e-6) * i / (ns - 1)
+        row = []
+        for j in range(nt):
+            z = bip(sg, tau_max * j / (nt - 1))
+            row.append(tr(X(z if abs(z) <= R else z * R / abs(z))))
+        G.append(row)
+
+    def refl(a):
+        cc, ss = math.cos(2 * a), math.sin(2 * a)
+        return ((cc, ss, 0), (ss, -cc, 0), (0, 0, 1))
+    half = tuple(tuple(2 * d[i] * d[j] - (i == j) for j in range(3)) for i in range(3))
+    mul = lambda A, B: tuple(tuple(sum(A[i][q] * B[q][j] for q in range(3)) for j in range(3)) for i in range(3))
+    key = lambda A: tuple(round(x, 6) for r in A for x in r)
+    I = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
+    group, todo = {key(I): I}, [I]
+    while todo:
+        A = todo.pop()
+        for g in (refl(0), refl(-th), half):
+            B = mul(g, A)
+            if key(B) not in group:
+                group[key(B)] = B
+                todo.append(B)
+
+    v = View(rot=0.3, tilt=0.42, scale=90, cy=228)
+    light = (-0.35, -0.55, 0.76)
+    ln = math.sqrt(sum(x * x for x in light))
+    light = [x / ln for x in light]
+
+    def mix(c1, c2, a):
+        h = lambda col: [int(col[i:i + 2], 16) for i in (1, 3, 5)]
+        return "#" + "".join(f"{round(x + (y - x) * a):02x}" for x, y in zip(h(c1), h(c2)))
+
+    polys = []
+    for A in group.values():
+        piece = A == I
+        app = lambda p: tuple(sum(A[i][q] * p[q] for q in range(3)) for i in range(3))
+        for i in range(ns - 1):
+            for j in range(nt - 1):
+                quad = [app(p) for p in (G[i][j], G[i + 1][j], G[i + 1][j + 1], G[i][j + 1])]
+                P = [v.p(p) for p in quad]
+                a = [quad[2][q] - quad[0][q] for q in range(3)]
+                b = [quad[3][q] - quad[1][q] for q in range(3)]
+                nr = (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+                sh = abs(sum(nr[q] * light[q] for q in range(3))) / (math.sqrt(sum(x * x for x in nr)) or 1)
+                col = mix("#ffffff", RED, 0.30 + 0.55 * (1 - sh)) if piece else mix("#ffffff", NAVY, 0.12 + 0.62 * (1 - sh))
+                polys.append((sum(p[2] for p in P) / 4, P, col))
+    polys.sort(key=lambda x: -x[0])     # painter's algorithm: back to front
+    body = "".join(f'<path d="M{P[0][0]:.0f} {P[0][1]:.0f}L{P[1][0]:.0f} {P[1][1]:.0f}L{P[2][0]:.0f} {P[2][1]:.0f}'
+                   f'L{P[3][0]:.0f} {P[3][1]:.0f}Z" fill="{col}" stroke="{col}" stroke-width=".6"/>' for _, P, col in polys)
+    save("chm-genus-two.svg", svg(body))
+
+
+def biharmonic_parallel():
+    """The surface of revolution N^2 with profile (a, 0, tan(a - pi/2)), 0 < a < pi: the parallel of
+    radius a is never harmonic, and it is biharmonic when sin^4 a + 2 a cot a + 1 = 0 (in red)."""
+    f = lambda a: math.sin(a) ** 4 + 2 * a / math.tan(a) + 1
+    lo, hi = 1.6, 3.0
+    for _ in range(80):
+        m = (lo + hi) / 2
+        lo, hi = (m, hi) if f(m) > 0 else (lo, m)
+    a0 = lo
+    cx, cy = 372, 186
+    v = View(rot=0.0, tilt=0.30, scale=66, cx=cx, cy=cy)
+    P = lambda a, u: (a * math.cos(u), a * math.sin(u), -1 / math.tan(a))
+    amin, amax = 0.27, 2.62
+    zs = lin(-1 / math.tan(amin), -1 / math.tan(amax), 13)
+    alphas = [math.atan2(1, -z) for z in zs]          # parallels equally spaced in height
+    curves = [[P(a, u) for u in lin(0, 2 * math.pi, 90)] for a in alphas]
+    curves += [[P(a, u) for a in lin(amin, amax, 60)] for u in lin(0, 2 * math.pi, 32)[:-1]]
+    body, rng = wire(v, curves, NAVY, 1, 0.12, 0.85)
+    # the biharmonic parallel: solid in front, dashed behind
+    zc = v.p((0, 0, -1 / math.tan(a0)))[2]
+    front, back = "", ""
+    pts = [v.p(P(a0, u)) for u in lin(0, 2 * math.pi, 120)]
+    for p1, p2 in zip(pts, pts[1:]):
+        seg = f"M{p1[0]:.1f} {p1[1]:.1f}L{p2[0]:.1f} {p2[1]:.1f}"
+        if (p1[2] + p2[2]) / 2 <= zc:
+            front += seg
+        else:
+            back += seg
+    body += (f'<path d="{back}" stroke="{RED}" stroke-width="2" fill="none" stroke-dasharray="5 5" stroke-opacity=".8"/>'
+             f'<path d="{front}" stroke="{RED}" stroke-width="3" fill="none" stroke-linecap="round"/>')
+    # the circle S^1 and the map
+    ox, oy = 64, v.p(P(a0, math.pi))[1]
+    body += f'<circle cx="{ox}" cy="{oy}" r="32" stroke="{NAVY}" stroke-width="2.2" fill="none"/>'
+    body += text(ox, oy - 50, "𝕊¹", 32, NAVY, italic=False)
+    left = v.p(P(a0, math.pi))
+    x1, x2, ya = ox + 48, left[0] - 12, left[1]
+    body += (f'<path d="M{x1} {ya:.1f}L{x2 - 4:.1f} {ya:.1f}" stroke="{RED}" stroke-width="2.2"/>'
+             + arrow_head(x2, ya, 0, RED, 12))
+    body += (f'<text x="{(x1 + x2) / 2:.1f}" y="{ya + 34:.1f}" font-size="30" fill="{RED}" text-anchor="middle" '
+             f'font-style="italic">φ<tspan font-size="20" dy="7">α₀</tspan></text>')
+    top = v.p(P(amax, 0))
+    body += text(top[0] - 4, top[1] - 18, "N²", 32, NAVY, anchor="end")
+    right = v.p(P(a0, 0))
+    body += text(596, right[1] + 44, f"α₀ ≈ {a0:.2f}", 24, RED, anchor="end")
+    save("biharmonic-parallel.svg", svg(body))
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     for fig in (harmonic_map, catenoid, contact_planes, reeb_component, fubini_study, hodge_diamond,
                 double_complex, poincare_disc, loxodrome, enneper, hopf, nodal_square, nodal_disc,
-                yang_baxter, biharmonic_torus):
+                yang_baxter, biharmonic_torus, r_harmonic_parallels, chm_family, biharmonic_parallel):
         fig()
