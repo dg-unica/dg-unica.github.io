@@ -49,7 +49,8 @@ talks:
     speaker: Dr. Matteo Palmieri
     affiliation: Università di Cagliari
     title: Quantization of compact Hermitian symmetric spaces
-    abstract: Certain geometric structures on a manifold canonically determine a
+    abstract: >-
+      Certain geometric structures on a manifold canonically determine a
       distinguished Riemannian metric. A natural question is then whether this
       metric admits deformations compatible with the underlying geometry.
       Quantization provides a framework for investigating such questions by
@@ -62,7 +63,8 @@ talks:
     speaker: Prof. Andrea Loi
     affiliation: Università di Cagliari
     title: Associative Lifts of Topological Semigroups
-    abstract: This talk addresses the problem of lifting the multiplication of a
+    abstract: >-
+      This talk addresses the problem of lifting the multiplication of a
       topological semigroup to its universal cover while preserving
       associativity. Under the standard covering-space hypotheses, continuous
       lifts always exist, but they need not be associative. The main question is
@@ -80,7 +82,8 @@ talks:
     speaker: Dr. Giuseppe Zecchini
     affiliation: Università di Cagliari
     title: "From Yamada-Kimura to Płonka sums: a structural generalization"
-    abstract: The Płonka sum construction was introduced in the 1960s in universal
+    abstract: >-
+      The Płonka sum construction was introduced in the 1960s in universal
       algebra by the eponymous Polish mathematician, generalizing a construction
       widely known in the algebraic theory of semigroups as the strong
       semilattice of semigroups. It plays a key role in the structure theory of
@@ -99,11 +102,12 @@ talks:
     speaker: Dr. Federico Thiella
     affiliation: Università di Firenze
     title: "From combinatorics to complex geometry: LVMB manifolds"
-    abstract: Not every complex manifold arises from polynomial equations.
-      Understanding their general landscape therefore requires studying examples
-      that are neither algebraic nor Kähler. A broad class of compact non-Kähler
-      complex manifolds is given by LVMB manifolds. These manifolds, introduced
-      by López de Medrano, Verjovsky, Meersseman and Bosio, arise as geometric
+    abstract: >-
+      Not every complex manifold arises from polynomial equations. Understanding
+      their general landscape therefore requires studying examples that are
+      neither algebraic nor Kähler. A broad class of compact non-Kähler complex
+      manifolds is given by LVMB manifolds. These manifolds, introduced by López
+      de Medrano, Verjovsky, Meersseman and Bosio, arise as geometric
       realizations of combinatorial data, establishing a close connection with
       (nonrational) toric geometry. In this talk, we will explore this
       connection and discuss how the bimeromorphic geometry of LVMB manifolds,
@@ -113,23 +117,24 @@ talks:
     speaker: Dr. Lapo Rubini
     affiliation: Università di Firenze
     title: A degree-dependent notion of strong formality
-    abstract: Strong formality, introduced by Stelzig and Milivojević in 2024,
-      provides a natural analogue to Sullivan formality in a pluripotential
-      setting. In this talk, I will give an overview of pluripotential homotopy
-      theory, highlighting its parallels with rational homotopy theory and
-      focusing in particular on strong formality. I will then discuss recent
-      techniques, inspired by a work of Fernández and Muñoz, which enable us to
-      establish the strong formality of several classes of compact complex
-      manifolds by verifying it up to the middle degree of cohomology. This
-      allows us to prove the strong formality of Kähler manifolds with central
-      cohomology and, by means of the Lefschetz hyperplane theorem, zero-loci
-      sections of positive line bundles in a product of complex projective
-      spaces.
+    abstract: >-
+      Strong formality, introduced by Stelzig and Milivojević in 2024, provides
+      a natural analogue to Sullivan formality in a pluripotential setting. In
+      this talk, I will give an overview of pluripotential homotopy theory,
+      highlighting its parallels with rational homotopy theory and focusing in
+      particular on strong formality. I will then discuss recent techniques,
+      inspired by a work of Fernández and Muñoz, which enable us to establish
+      the strong formality of several classes of compact complex manifolds by
+      verifying it up to the middle degree of cohomology. This allows us to
+      prove the strong formality of Kähler manifolds with central cohomology
+      and, by means of the Lefschetz hyperplane theorem, zero-loci sections of
+      positive line bundles in a product of complex projective spaces.
   - date: 2026-12-01
     speaker: Prof. Simone Naldi
     affiliation: Università di Cagliari
     title: Spectrahedra, hyperbolicity cones and their representations
-    abstract: Spectrahedra are quite natural generalizations of polyhedra with which
+    abstract: >-
+      Spectrahedra are quite natural generalizations of polyhedra with which
       they share several properties, the most important of which are convexity
       and being (basic) semialgebraic. They appear for instance in the context
       of decompositions of multivariate positive polynomials as sums of squares.
@@ -143,4 +148,19 @@ talks:
     speaker: Dr. Antonio Sanna
     affiliation: Università di Cagliari
     title: On polyconservative hypersurfaces
-    abstract: The abstract will be announced soon.
+    abstract: >-
+      In 1924 Hilbert introduced the stress–energy tensor of a variational
+      problem, a symmetric tensor that is divergence free at critical points.
+      For energy-type functionals this condition involves the r-tension field,
+      and for isometric immersions it is equivalent to the vanishing of its
+      tangent part. This leads to the definition of polyconservative
+      submanifolds of order r (or, shortly, r-conservative submanifolds), a
+      natural weakening of r-harmonicity which allows for a richer class of
+      examples.
+
+      In this talk we focus on r-conservative hypersurfaces. Every CMC
+      hypersurface in a space form is biconservative, whereas non-CMC ones must
+      satisfy rather rigid conditions. In the triconservative case the CMC
+      condition is no longer sufficient, and the norm of the second fundamental
+      form comes into play. Finally, we discuss recent examples of r-harmonic
+      cones and how similar techniques may lead to r-conservative examples.
