@@ -5,6 +5,18 @@
 exclude: ["2604.27519", "2609.08680", "2609.08726"]
 
 preprints:
+  - title: "A proof of Markel's S3 conjecture"
+    authors: "Marco Damele"
+    date: "2026-12-03"
+    url: "https://arxiv.org/abs/2612.05453"
+  - title: "Kähler immersions of Calabi's tubes into complex space forms"
+    authors: "Mirel Caibăr, Andrea Loi, Roberto Mossa"
+    date: "2026-12-02"
+    url: "https://arxiv.org/abs/2612.03954"
+  - title: "Cohomogeneity one biconservative hypersurfaces in Euclidean spaces and spheres"
+    authors: "S. Montaldo, C. Oniciuc, A. Ratto, A. Siffert"
+    date: "2026-11-30"
+    url: "https://arxiv.org/abs/2611.41089"
   - title: "Quaternionic geometry of symplectic and contact pairs"
     authors: "Gianluca Bande, Beniamino Cappelletti Montano"
     date: "2026-11-24"
