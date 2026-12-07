@@ -4,6 +4,13 @@
 # LaTeX between $...$ is allowed in titles.
 
 # ---------------- 2026 ----------------
+- authors: "B. Cappelletti-Montano, M. Musio"
+  title: "A dyadic path construction as a geometric realization of the 1-Wasserstein distance on the simplex"
+  journal: "Inf. Geom."
+  details: "9 (2026), no. 3, 819–840"
+  year: 2026
+  url: "https://doi.org/10.1007/s41884-026-00202-w"
+  arxiv: ""
 - authors: "M. Damele, A. Loi"
   title: "Structural and rigidity properties of Lie skew braces"
   journal: "J. Algebra"
