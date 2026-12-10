@@ -26,6 +26,7 @@
   year: 2026
   url: "https://doi.org/10.1007/s00009-026-03068-5"
   arxiv: "https://arxiv.org/abs/2508.03648"
+  topics: [skew-braces]
 - authors: "A. Loi, R. Mossa, F. Zuddas"
   title: "Kähler duality and projective embeddings"
   journal: "Ann. Sc. Norm. Super. Pisa Cl. Sci. (5)"
@@ -149,8 +150,8 @@
 # ---------------- 2025 ----------------
 - authors: "S. Montaldo, A. Ratto"
   title: "Triharmonic curves in the $3$-dimensional Sol space"
-  journal: ""
-  details: "Suceavă, Bogdan D. (ed.) et al., Recent advances in differential geometry and related areas. AMS special session on recent advances in differential geometry, virtual, April 1--2, 2023 and tenth congress of Romanian Mathematicians special session on recent advances in the geometry of submanifolds, Piteşti, Romania, June 30 -- July 5, 2023. Providence, RI: American Mathematical Society (AMS). Contemp. Math. 821, 135-144 (2025)"
+  journal: "Contemp. Math."
+  details: "821 (2025), 135–144"
   year: 2025
   url: "https://doi.org/10.1090/conm/821/16441"
   arxiv: "https://arxiv.org/abs/2404.01963"
