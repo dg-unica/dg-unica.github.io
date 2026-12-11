@@ -14,3 +14,8 @@ visitors:
     url: https://www.math.uaic.ro/~oniciucc/index.html
     from: 2027-05-01
     until: 2027-05-30
+  - name: Debora Impera
+    affiliation: Politecnico di Torino
+    url: https://www.polito.it/en/staff?p=044226
+    from: 2027-02-18
+    until: 2027-02-20
