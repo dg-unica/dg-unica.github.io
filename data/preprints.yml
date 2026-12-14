@@ -5,6 +5,10 @@
 exclude: ["2604.27519", "2609.08680", "2609.08726"]
 
 preprints:
+  - title: "Minimal symplectic atlases of flag manifolds"
+    authors: "R. Mossa, G. Placini"
+    date: "2026-12-05"
+    url: "https://arxiv.org/abs/2612.08943"
   - title: "A proof of Markel's S3 conjecture"
     authors: "Marco Damele"
     date: "2026-12-03"
@@ -125,7 +129,7 @@ preprints:
     authors: "Marco Damele, Andrea Loi"
     date: "2026-06-23"
     url: "https://arxiv.org/abs/2606.24287"
-  - title: "Geometric Properties of positive solutions of Lane-Emden problems on convex domains of $§^2$"
+  - title: "Geometric Properties of positive solutions of Lane-Emden problems on convex domains of $\\mathbb S^2$"
     authors: "Massimo Grossi, Luigi Provenzano, Daniel Raom"
     date: "2026-05-28"
     url: "https://arxiv.org/abs/2605.29993"
