@@ -358,7 +358,7 @@
   text: >
     Dolbeault, Bott–Chern and Aeppli cohomologies, the $\partial\bar\partial$-lemma, formality
     and higher operations, and cohomology of almost complex manifolds.
-  people: ["Giovanni Placini", "Beniamino Cappelletti Montano", "Antonio Contrò", "Micaela Mura", "Vittoria Piriottu"]
+  people: ["Giovanni Placini", "Beniamino Cappelletti Montano", "Antonio Pio Contrò", "Micaela Mura", "Vittoria Piriottu"]
   selected:   # the papers shown under "Selected publications" (their DOI address, as in publications.yml)
     - "https://doi.org/10.1112/topo.70107"   # 2026, Nontrivial Massey products on compact Kähler manifolds
     - "https://link.springer.com/article/10.1007/s00029-022-00792-0"   # 2022, Maximally non-integrable almost complex structures: an h-pri
