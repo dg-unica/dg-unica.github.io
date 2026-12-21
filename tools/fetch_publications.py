@@ -58,30 +58,33 @@ def excluded(e):
                 or EXCLUDE_TEXT.search(f'{e.get("title", "")} {e.get("details", "")}'))
 
 
-def api(params):
+def api(params, attempts=6):
+    """zbMATH is sometimes slow or answers "502 Proxy Error": retry with growing waits."""
     url = "https://api.zbmath.org/v1/document/_search?" + urllib.parse.urlencode(params)
-    for attempt in range(4):
+    for attempt in range(attempts):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"Accept": "application/json"}), timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"Accept": "application/json"}), timeout=90) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
             if e.code == 404:  # zbMATH answers 404 when a search has no results
                 return {"result": []}
             print("  retry", attempt + 1, e, file=sys.stderr)
-            time.sleep(3 * (attempt + 1))
-        except Exception as e:  # retry on transient errors / rate limits
+        except Exception as e:  # retry on transient errors / truncated answers
             print("  retry", attempt + 1, e, file=sys.stderr)
-            time.sleep(3 * (attempt + 1))
+        time.sleep(min(10 * 2 ** attempt, 120))
     raise RuntimeError("zbMATH API not reachable")
+
+
+PAGE = 25  # small pages: long answers are the ones zbMATH tends to cut off
 
 
 def fetch(code):
     docs, page = [], 0
     while True:
-        d = api({"search_string": f"ai:{code} py:{START_YEAR}-{END_YEAR}", "page": page, "results_per_page": 100})
+        d = api({"search_string": f"ai:{code} py:{START_YEAR}-{END_YEAR}", "page": page, "results_per_page": PAGE})
         res = d.get("result") or []
         docs += res
-        if len(res) < 100:
+        if len(res) < PAGE:
             return docs
         page += 1
         time.sleep(0.5)
