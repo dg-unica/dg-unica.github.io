@@ -20,12 +20,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
+      # if zbMATH or arXiv is down, the other step still runs and what was found is saved;
+      # the last step then marks the run as failed, so GitHub still sends the e-mail
       - name: Publications (zbMATH, arXiv links)
+        id: pubs
+        continue-on-error: true
         run: python3 tools/fetch_publications.py
 
       - name: Preprints (arXiv)
+        id: pre
+        continue-on-error: true
         run: python3 tools/fetch_preprints.py
 
       - name: Save changes
@@ -39,3 +45,10 @@ jobs:
             git commit -m "Update publications and preprints"
             git push
           fi
+
+      - name: Report a failed step
+        if: steps.pubs.outcome == 'failure' || steps.pre.outcome == 'failure'
+        run: |
+          echo "Publications: ${{ steps.pubs.outcome }}, preprints: ${{ steps.pre.outcome }}."
+          echo "zbMATH or arXiv did not answer; the files were not changed by the failed step. It will be retried next Monday."
+          exit 1
