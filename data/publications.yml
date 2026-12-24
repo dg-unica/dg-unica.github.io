@@ -4,6 +4,13 @@
 # LaTeX between $...$ is allowed in titles.
 
 # ---------------- 2026 ----------------
+- authors: "F. Pacella, C. Chiara Polvara, L. Provenzano"
+  title: "Bifurcation from bubbles in nonconvex cones"
+  journal: "Int. Math. Res. Not."
+  details: "2026 (2026), no. 24, Article ID rnag305, 25 p."
+  year: 2026
+  url: "https://doi.org/10.1093/imrn/rnag305"
+  arxiv: "https://arxiv.org/abs/2512.05766"
 - authors: "B. Cappelletti-Montano, M. Musio"
   title: "A dyadic path construction as a geometric realization of the 1-Wasserstein distance on the simplex"
   journal: "Inf. Geom."
